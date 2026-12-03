@@ -21,7 +21,7 @@ Introduction to Data Science, Assignment 3+4. Core track plus **Track 4: Data Sc
 | `reports/` | Figures, JSON results, DQ results, BPA results, before/after performance |
 | `deliverables/` | 1-page decision memo, 2-page technical appendix, 14-slide executive deck (docx/pptx and PDF) |
 | `AI_use_log.md` | How AI was used, and how its output was checked |
-| `docs/Fabric_setup.md` | Steps to land Bronze in a Microsoft Fabric Lakehouse |
+| `docs/Fabric_setup.md` | Fabric evidence and steps. Workspace `Olist-IDS-IrtazaAhmed` (Fabric capacity). Lakehouse `olist_lakehouse` with 9 Bronze CSVs in `Files/bronze`. Delta table `olist_orders_dataset`. |
 
 ## Reproduce
 ```bash

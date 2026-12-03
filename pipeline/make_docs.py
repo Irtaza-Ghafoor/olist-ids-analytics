@@ -180,7 +180,7 @@ slide(4, "Data landscape and key data-quality findings", [
     "Fixed in Silver: one review per order, translated categories, median point per zip, Brazil bounding box.",
     "22 Great Expectations checks - all pass."])
 slide(5, "Architecture: Bronze / Silver / Gold", [
-    "Bronze: raw CSVs landed unchanged in the Lakehouse.",
+    "Bronze: 9 raw CSVs uploaded to Fabric Lakehouse olist_lakehouse/Files/bronze (workspace Olist-IDS-IrtazaAhmed, Fabric capacity); orders also loaded as a Delta table.",
     "Silver: cleaned, typed, delivery features, GE-validated.",
     "Gold: star schema in parquet / Delta.",
     "Serve: Power BI semantic model; Analyse: notebooks 03-04.",
@@ -228,6 +228,6 @@ slide(14, "Appendix: AI use and reproducibility", [
     "AI (Claude) helped with code scaffolding, debugging and wording; every number comes from my own notebooks and model and was checked by me - see AI_use_log.md.",
     "Reproduce: pip install -r requirements.txt  ->  python run_pipeline.py  (Bronze -> Silver -> Gold -> notebooks -> figures).",
     "Optimization metrics were measured on my own Power BI model (DMV/VertiPaq queries, cold-cache timings, BPA rules).",
-    "Repo: notebooks/, pipeline/, PowerBI/ (PBIP), reports/, deliverables/."])
+    "GitHub (private): Irtaza-Ghafoor/olist-ids-analytics - notebooks/, pipeline/, PowerBI/ (PBIP), reports/, deliverables/, docs/Fabric_setup.md."])
 prs.save(f"{OUT}/3_Executive_Deck_Irtaza_Ahmed.pptx")
 print("done", os.listdir(OUT))

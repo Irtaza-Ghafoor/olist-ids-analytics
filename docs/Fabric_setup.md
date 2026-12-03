@@ -1,5 +1,18 @@
 # Landing Bronze in Microsoft Fabric (core-track ingest step)
 
+## What was done (3 Dec 2026)
+- **Workspace:** `Olist-IDS-IrtazaAhmed`.
+  - Workspace type: **Fabric**, on Fabric capacity `kqm` (Sweden Central).
+  - The Power BI trial is active.
+- **Lakehouse:** `olist_lakehouse` (with Lakehouse schemas).
+- **Bronze:** all 9 raw Olist CSVs uploaded unchanged to `Files/bronze/` (about 121 MB in total).
+  - Evidence: `reports/figures/fabric_01_bronze_upload.jpg` and `fabric_02_lakehouse_bronze.jpg`.
+- **Delta:** `olist_orders_dataset.csv` was loaded into the Delta table `dbo.olist_orders_dataset` using "Load to Tables".
+  - Evidence: `reports/figures/fabric_03_delta_table.jpg`.
+- **Silver and Gold:** these run in the project notebooks against the identical local mirror (`data/bronze|silver|gold`). Step 5 below shows how to run the same notebooks inside Fabric.
+
+## Full recipe
+
 1. Go to app.fabric.microsoft.com and create a **Workspace**, `Olist-IDS-IrtazaAhmed`, using the Trial / Fabric capacity.
 2. In the workspace, select **New item -> Lakehouse** and name it `olist_lakehouse`.
 3. Choose **New item -> Data pipeline**, name it `pl_ingest_bronze`, and add a **Copy data** activity.

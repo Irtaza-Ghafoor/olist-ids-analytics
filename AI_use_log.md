@@ -20,6 +20,8 @@ Tool used: Claude (Anthropic) through the Claude desktop app, working inside thi
 | 9 | Optimization | Scripts to measure VertiPaq size, query time and BPA rules | Ran them on **my own** two models. Found that the draft model showed a wrong late rate (8.1% vs 6.8%). |
 | 10 | Documents | Drafting memo, appendix and deck text | Re-derived the Beta-Binomial posterior by hand. Checked every figure against the JSON results. |
 
+| 11 | Fabric + GitHub | AI drove the browser to create the private GitHub repo, the Fabric workspace and the Lakehouse | I signed in myself and uploaded the Bronze folder myself. I checked the 9 files and the Delta table in the Lakehouse. |
+
 **Where AI was wrong or needed correcting:**
 - An AIPW instability.
 - A formula parsing error.
