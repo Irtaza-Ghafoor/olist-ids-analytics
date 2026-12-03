@@ -19,13 +19,16 @@ Tool used: Claude (Anthropic) through the Claude desktop app, working inside thi
 | 8 | Power BI | PBIP / TMSL generation, DAX measures, RLS, theme | Opened and refreshed it in Power BI Desktop. Checked the KPIs against the notebooks (GMV R$13.59M, on-time 93.2%, review 4.09). |
 | 9 | Optimization | Scripts to measure VertiPaq size, query time and BPA rules | Ran them on **my own** two models. Found that the draft model showed a wrong late rate (8.1% vs 6.8%). |
 | 10 | Documents | Drafting memo, appendix and deck text | Re-derived the Beta-Binomial posterior by hand. Checked every figure against the JSON results. |
-
 | 11 | Fabric + GitHub | AI drove the browser to create the private GitHub repo, the Fabric workspace and the Lakehouse | I signed in myself and uploaded the Bronze folder myself. I checked the 9 files and the Delta table in the Lakehouse. |
+| 12 | Optimization (tools) | Drive Tabular Editor 2 BPA, DAX Studio VertiPaq and Performance Analyzer on my models. Fix the rules | The official BPA found 154 violations, where my own re-implemented rules had said 0. I fixed them properly instead of trusting the custom script. VertiPaq showed the GUID column was 15% of the model, so I replaced it with an int key (28.8 to 24.6 MB). |
+| 13 | Track 4 | Add an E-value sensitivity analysis and impact CIs | Checked the formula against VanderWeele & Ding (2017). Benchmarked the result against the measured confounders (RR 1.96). |
+| 14 | Fabric pipeline | Notebook + Data pipeline to load Bronze into Delta | Checked the 9 table row counts against the raw CSVs. I dismissed a Fabric popup myself because the AI's clicks did not register. |
 
 **Where AI was wrong or needed correcting:**
 - An AIPW instability.
 - A formula parsing error.
 - File-encoding corruption (mojibake) from a PowerShell edit.
 - A naive measure counting undelivered orders as late.
+- A home-made BPA script that missed 154 official rule violations.
 
 All of these were found by checking outputs, not by trusting them.

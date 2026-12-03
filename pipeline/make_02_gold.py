@@ -126,6 +126,32 @@ fact_order_items["distance_km"] = np.round(6371*2*np.arcsin(np.sqrt(h)), 1)
 print(f"fact_orders      {len(fact_orders):>7,} rows")
 print(f"fact_order_items {len(fact_order_items):>7,} rows")
 """),
+("md", """
+## 2b. Report-ready attributes
+These labels are computed here in the Gold layer rather than in Power Query. Pushing transformations upstream keeps the semantic model a thin, fast load. This follows the Best Practice Analyzer rule *Minimize Power Query transformations*.
+"""),
+("code", """
+fo = fact_orders
+deliv = fo.is_delivered.fillna(False).astype(bool).to_numpy(); late = fo.is_late.fillna(False).astype(bool).to_numpy()
+fo["delivery_status"] = np.select([~deliv, late], ["Not delivered", "Late"], "On time")
+d = fo.delay_days.astype(float)
+fo["delay_bucket"] = np.select(
+    [d.isna(), d <= -15, d <= -8, d <= -1, d == 0, d <= 3, d <= 7, d <= 14],
+    [None, "1. 15+ days early", "2. 8-14 early", "3. 1-7 early", "4. On the day", "5. 1-3 late", "6. 4-7 late", "7. 8-14 late"],
+    "8. 15+ late")
+fo["delay_bucket"] = fo["delay_bucket"].where(d.notna(), None)
+x = fact_order_items.distance_km.astype(float)
+fact_order_items["distance_band"] = np.select(
+    [x.isna(), x < 100, x < 500, x < 1000, x < 2000],
+    ["Unknown", "1. <100 km", "2. 100-500 km", "3. 500-1,000 km", "4. 1,000-2,000 km"], "5. 2,000+ km")
+dim_seller["seller"] = "Seller " + dim_seller.seller_key.astype(str).str.zfill(4)
+# integer surrogate for the person behind the customer (VertiPaq showed the GUID text was 15% of the model)
+dim_customer["customer_unique_key"] = (pd.factorize(dim_customer.customer_unique_id)[0] + 1).astype("int32")
+for c in ["review_score", "delay_days", "promised_days", "payment_installments"]:
+    if c in fo: fo[c] = fo[c].astype("Int64")
+fact_order_items["review_score"] = fact_order_items["review_score"].astype("Int64")
+pd.concat([fo.delivery_status.value_counts(), fact_order_items.distance_band.value_counts()])
+"""),
 ("md", "## 3. Integrity checks (every foreign key must find its dimension)"),
 ("code", """
 checks = {

@@ -9,6 +9,12 @@
   - Evidence: `reports/figures/fabric_01_bronze_upload.jpg` and `fabric_02_lakehouse_bronze.jpg`.
 - **Delta:** `olist_orders_dataset.csv` was loaded into the Delta table `dbo.olist_orders_dataset` using "Load to Tables".
   - Evidence: `reports/figures/fabric_03_delta_table.jpg`.
+- **Data Factory pipeline (ingest orchestration):** the Data pipeline `pl_ingest_bronze` has one Notebook activity, "Load Bronze CSVs to Delta".
+  - The activity runs the notebook `nb_bronze_to_delta`, whose source is `fabric/nb_bronze_to_delta.py`.
+  - The notebook reads every CSV in `Files/bronze` and writes it to a Delta table `bronze_<name>`, with audit columns `_ingested_at` and `_source_file`.
+  - Result: 9 Delta tables, with row counts matching the CSVs (orders 99,441; order_items 112,650; reviews 99,224; geolocation 1,000,163 ...).
+  - Evidence: `reports/figures/fabric_04_notebook_bronze_delta.jpg` (notebook output) and `fabric_05_pipeline_run_succeeded.jpg` (pipeline run).
+  - Re-running the pipeline after the late data drop reloads Bronze idempotently, because it overwrites with the schema.
 - **Silver and Gold:** these run in the project notebooks against the identical local mirror (`data/bronze|silver|gold`). Step 5 below shows how to run the same notebooks inside Fabric.
 
 ## Full recipe

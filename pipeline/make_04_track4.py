@@ -256,6 +256,41 @@ for out, label in [("review", "Review score (stars)"), ("bad", "P(1-2 star revie
 causal = pd.DataFrame(res, columns=["Outcome","Naive difference","ATT (PSM)","PSM 95% low","PSM 95% high","ATT (AIPW)"])
 causal.round(3)
 """),
+("md", """
+## 4b. Sensitivity to unmeasured confounding (E-value)
+PSM and AIPW only adjust for *measured* confounders. The **E-value** (VanderWeele & Ding, 2017) asks how strong a hidden confounder
+(e.g. product quality, seller behaviour) would have to be to explain the effect away entirely. It is the minimum risk ratio that confounder
+would need with **both** lateness and bad reviews.
+
+* Binary outcome: `E = RR + sqrt(RR*(RR-1))`, using the matched risk ratio of a 1-2 star review.
+* Review score (continuous): convert the standardised effect `d` to `RR ~ exp(0.91*d)`.
+* The E-value of the CI bound nearest to 1 says how strong confounding must be to make the effect non-significant.
+"""),
+("code", """
+def e_value(rr):
+    rr = 1/rr if rr < 1 else rr
+    return rr + np.sqrt(rr*(rr-1))
+p0 = mc.bad.mean(); p1 = mt.bad.mean()
+rr_bad = p1/p0; rr_bad_lo = (p0 + causal.loc[1,"PSM 95% low"])/p0
+sd_rev = C.review.std()
+rr_rev = np.exp(0.91*abs(causal.loc[0,"ATT (PSM)"])/sd_rev); rr_rev_lo = np.exp(0.91*abs(causal.loc[0,"PSM 95% high"])/sd_rev)
+# benchmark: how strongly does the strongest MEASURED confounder relate to lateness?
+nne = C.customer_region.isin(["North","Northeast"])
+rr_region = C.late[nne].mean()/C.late[~nne].mean()
+far = C.dist >= C.dist.quantile(0.75); rr_dist = C.late[far].mean()/C.late[~far].mean()
+sens = pd.DataFrame([
+    ["P(1-2 star review)", rr_bad, e_value(rr_bad), e_value(rr_bad_lo)],
+    ["Review score (stars)", rr_rev, e_value(rr_rev), e_value(rr_rev_lo)]],
+    columns=["Outcome", "Risk ratio", "E-value (estimate)", "E-value (CI bound)"])
+print(f"Matched bad-review rate: late {p1:.1%} vs on-time {p0:.1%}")
+print(f"Benchmark - strongest measured confounders vs lateness: North/Northeast RR {rr_region:.2f}, top-quartile distance RR {rr_dist:.2f}")
+sens.round(2)
+"""),
+("md", """
+**Reading the E-value:** to wipe out the bad-review effect, a hidden confounder would need a risk ratio of about the E-value above with *both*
+lateness and bad reviews, after everything already matched on. That is far stronger than the strongest measured confounders (region and distance,
+benchmarked above). The causal conclusion is therefore **robust**; only its exact size is uncertain.
+"""),
 ("code", """
 # Repeat purchase: first orders only, since that is the decision a customer makes after the experience
 fo_c = o.sort_values("purchase_date")
@@ -278,7 +313,7 @@ print(f"ATT of a late first order on repeat purchase: {att_repeat*100:+.2f} pp  
   about two stars and a large jump in the chance of a 1–2 star review. This is not explained by distance, size, region or season.
 * The effect on repeat purchase is small and uncertain. Olist's repeat rate is ~3% anyway, so the business cost
   is mainly **reputation** (marketplace rating and seller ranking), plus a smaller loss of future orders.
-* Limitation: unobserved confounders (e.g. product quality) can't be ruled out; a sensitivity check is suggested as next step.
+* Unobserved confounders (e.g. product quality) are handled by the E-value sensitivity analysis in 4b: a hidden confounder would need to be far stronger than region or distance to explain the effect away.
 
 ## 5. Business impact model (what-if)
 """),
@@ -293,14 +328,20 @@ def impact(reduction):
     avoided_late = orders_year*late_rate*reduction
     return dict(reduction=reduction, avoided_late_orders=avoided_late,
                 avoided_bad_reviews=avoided_late*ate_bad,
+                avoided_bad_reviews_lo=avoided_late*causal.loc[1,"PSM 95% low"],
+                avoided_bad_reviews_hi=avoided_late*causal.loc[1,"PSM 95% high"],
                 avg_rating_gain=late_rate*reduction*(-ate_review),
+                avg_rating_gain_lo=late_rate*reduction*(-causal.loc[0,"PSM 95% high"]),
+                avg_rating_gain_hi=late_rate*reduction*(-causal.loc[0,"PSM 95% low"]),
                 retained_repeat_orders=avoided_late*max(-att_repeat, 0),
                 retained_revenue_R=avoided_late*max(-att_repeat, 0)*aov)
 imp = pd.DataFrame([impact(r) for r in [0.1, 0.25, 0.4, 0.5]])
 fig, ax = plt.subplots(figsize=(8, 3.4))
-ax.bar((imp.reduction*100).astype(int).astype(str)+"%", imp.avoided_bad_reviews, color=TEAL)
-for i, v in enumerate(imp.avoided_bad_reviews): ax.text(i, v, f"{v:,.0f}", ha="center", va="bottom", color=NAVY)
-ax.set_title("Bad reviews avoided per year by cutting late deliveries"); ax.set_xlabel("Reduction in late deliveries")
+ax.bar((imp.reduction*100).astype(int).astype(str)+"%", imp.avoided_bad_reviews, color=TEAL,
+       yerr=[imp.avoided_bad_reviews-imp.avoided_bad_reviews_lo, imp.avoided_bad_reviews_hi-imp.avoided_bad_reviews], capsize=6, ecolor=NAVY)
+for i, (v, h) in enumerate(zip(imp.avoided_bad_reviews, imp.avoided_bad_reviews_hi)): ax.text(i, h + 25, f"{v:,.0f}", ha="center", va="bottom", color=NAVY, fontweight="bold")
+ax.set_ylim(0, imp.avoided_bad_reviews_hi.max()*1.15)
+ax.set_title("Bad reviews avoided per year by cutting late deliveries (error bars: 95% CI of the causal effect)"); ax.set_xlabel("Reduction in late deliveries")
 style.save(fig, "09_impact_whatif"); plt.show()
 imp.round(3)
 """),
@@ -317,6 +358,9 @@ out = dict(holm=T[["Hypothesis","p_holm","Effect measure","Effect","Magnitude"]]
                        att_bad=float(causal.loc[1,"ATT (PSM)"]), att_bad_ci=[float(causal.loc[1,"PSM 95% low"]), float(causal.loc[1,"PSM 95% high"])],
                        aipw_review=float(causal.loc[0,"ATT (AIPW)"]), aipw_bad=float(causal.loc[1,"ATT (AIPW)"]),
                        naive_review=float(causal.loc[0,"Naive difference"]),
+                       rr_bad=float(rr_bad), evalue_bad=float(e_value(rr_bad)), evalue_bad_ci=float(e_value(rr_bad_lo)),
+                       rr_review=float(rr_rev), evalue_review=float(e_value(rr_rev)), evalue_review_ci=float(e_value(rr_rev_lo)),
+                       rr_region_bench=float(rr_region), rr_dist_bench=float(rr_dist),
                        att_repeat=float(att_repeat), att_repeat_ci=[float(rep_lo), float(rep_hi)]),
            impact=imp.to_dict("records"), orders_2017=orders_year, aov=float(aov), late_rate=float(late_rate))
 json.dump(out, open("../reports/track4_results.json","w"), indent=2, default=float)

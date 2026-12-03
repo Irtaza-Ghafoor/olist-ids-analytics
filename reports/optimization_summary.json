@@ -1,36 +1,63 @@
 {
   "size_mb": {
-    "after": 43.24,
-    "before": 207.18
+    "before": 207.18,
+    "after": 24.55
   },
   "query_ms": {
-    "after": {
-      "Q1 KPI cards": 23.5808,
-      "Q2 Region x month": 37.6454,
-      "Q3 Seller league": 23.3138,
-      "Q4 Category late/bad": 23.3044
-    },
     "before": {
       "Q1 KPI cards": 13.411900000000001,
       "Q2 Region x month": 32.536500000000004,
       "Q3 Seller league": 538.4223000000001,
       "Q4 Category late/bad": -1
+    },
+    "after": {
+      "Q1 KPI cards": 25.901500000000002,
+      "Q2 Region x month": 59.048700000000004,
+      "Q3 Seller league": 39.1537,
+      "Q4 Category late/bad": 30.9314
     }
   },
   "bpa_total": {
-    "before": 65,
+    "before": 154,
     "after": 0
   },
   "bpa_rules_failed": {
-    "before": 13,
+    "before": 21,
+    "after": 0
+  },
+  "bpa_official_by_rule_before": {
+    "[Maintenance] Visible objects with no description": 66,
+    "[Formatting] Do not summarize numeric columns": 16,
+    "[Performance] Do not use floating point data types": 12,
+    "[Formatting] Relationship columns should be of integer data type": 10,
+    "[Formatting] Hide foreign keys": 10,
+    "[Formatting] First letter of objects must be capitalized": 8,
+    "[Performance] Check if bi-directional and many-to-many relationships are valid": 5,
+    "[Formatting] Provide format string for \"Date\" columns": 5,
+    "[Formatting] Mark primary keys": 4,
+    "[Formatting] Add data category for columns": 3,
+    "[Formatting] Hide fact table columns": 3,
+    "[Formatting] Whole numbers should be formatted with thousands separators and no decimals": 2,
+    "[Maintenance] Ensure tables have relationships": 2,
+    "[Performance] Avoid excessive bi-directional or many-to-many relationships": 1,
+    "[Performance] Model should have a date table": 1,
+    "[Performance] Consider a star-schema instead of a snowflake architecture": 1,
+    "[Performance] Set IsAvailableInMdx to false on non-attribute columns": 1,
+    "[DAX Expressions] Use the DIVIDE function for division": 1,
+    "[Performance] Many-to-many relationships should be single-direction": 1,
+    "[Maintenance] Remove unnecessary columns": 1,
+    "[Formatting] Percentages should be formatted with thousands separators and 1 decimal": 1
+  },
+  "custom_checks_total": {
+    "before": 65,
     "after": 0
   },
   "bidirectional": {
-    "after": 0,
-    "before": 5
+    "before": 5,
+    "after": 0
   },
   "many_to_many": {
-    "after": 0,
-    "before": null
+    "before": null,
+    "after": 0
   }
 }

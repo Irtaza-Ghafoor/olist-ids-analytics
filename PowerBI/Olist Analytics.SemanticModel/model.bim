@@ -1,173 +1,14 @@
 {
-  "compatibilityLevel": 1606,
+  "name": "Olist Analytics",
+  "compatibilityLevel": 1567,
   "model": {
-    "annotations": [
-      {
-        "name": "__PBI_TimeIntelligenceEnabled",
-        "value": "0"
-      },
-      {
-        "name": "PBI_QueryOrder",
-        "value": "[\"_Measures\",\"fact_orders\",\"fact_order_items\",\"dim_customer\",\"dim_seller\",\"dim_product\",\"dim_date\",\"Late Reduction %\",\"security_user_region\"]"
-      },
-      {
-        "name": "PBI_ProTooling",
-        "value": "[\"DevMode\"]"
-      }
-    ],
     "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
     "dataAccessOptions": {
       "legacyRedirects": true,
       "returnErrorValuesAsNull": true
     },
-    "defaultPowerBIDataSourceVersion": "powerBI_V3",
-    "relationships": [
-      {
-        "name": "r0",
-        "fromColumn": "customer_key",
-        "fromTable": "fact_orders",
-        "toColumn": "customer_key",
-        "toTable": "dim_customer"
-      },
-      {
-        "name": "r1",
-        "fromColumn": "purchase_date_key",
-        "fromTable": "fact_orders",
-        "toColumn": "date_key",
-        "toTable": "dim_date"
-      },
-      {
-        "name": "r2",
-        "fromColumn": "customer_key",
-        "fromTable": "fact_order_items",
-        "toColumn": "customer_key",
-        "toTable": "dim_customer"
-      },
-      {
-        "name": "r3",
-        "fromColumn": "seller_key",
-        "fromTable": "fact_order_items",
-        "toColumn": "seller_key",
-        "toTable": "dim_seller"
-      },
-      {
-        "name": "r4",
-        "fromColumn": "product_key",
-        "fromTable": "fact_order_items",
-        "toColumn": "product_key",
-        "toTable": "dim_product"
-      },
-      {
-        "name": "r5",
-        "fromColumn": "purchase_date_key",
-        "fromTable": "fact_order_items",
-        "toColumn": "date_key",
-        "toTable": "dim_date"
-      }
-    ],
-    "roles": [
-      {
-        "name": "Region - North",
-        "annotations": [
-          {
-            "name": "PBI_Id",
-            "value": "7f3e3157f85c489bbf925c3b535d4d58"
-          }
-        ],
-        "modelPermission": "read",
-        "tablePermissions": [
-          {
-            "name": "dim_customer",
-            "filterExpression": "[customer_region] = \"North\""
-          }
-        ]
-      },
-      {
-        "name": "Region - Northeast",
-        "annotations": [
-          {
-            "name": "PBI_Id",
-            "value": "0c09524c4d8243b0b99117458694b5b4"
-          }
-        ],
-        "modelPermission": "read",
-        "tablePermissions": [
-          {
-            "name": "dim_customer",
-            "filterExpression": "[customer_region] = \"Northeast\""
-          }
-        ]
-      },
-      {
-        "name": "Region - Center-West",
-        "annotations": [
-          {
-            "name": "PBI_Id",
-            "value": "3004d2b8835b4020860b734a7f21544f"
-          }
-        ],
-        "modelPermission": "read",
-        "tablePermissions": [
-          {
-            "name": "dim_customer",
-            "filterExpression": "[customer_region] = \"Center-West\""
-          }
-        ]
-      },
-      {
-        "name": "Region - Southeast",
-        "annotations": [
-          {
-            "name": "PBI_Id",
-            "value": "90fc806aeecc4864a3131e9bbad31a8b"
-          }
-        ],
-        "modelPermission": "read",
-        "tablePermissions": [
-          {
-            "name": "dim_customer",
-            "filterExpression": "[customer_region] = \"Southeast\""
-          }
-        ]
-      },
-      {
-        "name": "Region - South",
-        "annotations": [
-          {
-            "name": "PBI_Id",
-            "value": "3b92d476abfd4e2a8cdfab90233563e6"
-          }
-        ],
-        "modelPermission": "read",
-        "tablePermissions": [
-          {
-            "name": "dim_customer",
-            "filterExpression": "[customer_region] = \"South\""
-          }
-        ]
-      },
-      {
-        "name": "Regional Manager (dynamic)",
-        "annotations": [
-          {
-            "name": "PBI_Id",
-            "value": "c303b5d633f74252bc18bbd96a1191aa"
-          }
-        ],
-        "modelPermission": "read",
-        "tablePermissions": [
-          {
-            "name": "dim_customer",
-            "filterExpression": "[customer_region] IN CALCULATETABLE ( VALUES ( security_user_region[region] ), security_user_region[email] = USERPRINCIPALNAME () )"
-          },
-          {
-            "name": "security_user_region",
-            "filterExpression": "FALSE ()"
-          }
-        ]
-      }
-    ],
-    "sourceQueryCulture": "en-US",
     "tables": [
       {
         "name": "_Measures",
@@ -175,387 +16,16 @@
           {
             "name": "x",
             "dataType": "string",
-            "isHidden": true,
-            "lineageTag": "17bca078-71fd-4390-aaf9-2a8d0ec46978",
             "sourceColumn": "x",
-            "summarizeBy": "none"
-          }
-        ],
-        "lineageTag": "285d87b2-8708-42c3-8c70-4b2fa95b1ab6",
-        "measures": [
-          {
-            "name": "GMV",
-            "description": "Gross merchandise value: sum of item prices (excl. freight).",
-            "displayFolder": "1 Sales",
-            "expression": "SUM ( fact_order_items[price] )",
-            "formatString": "R$ #,0",
-            "lineageTag": "816424bf-958f-4bb6-9b92-fbb9c7cffd65"
-          },
-          {
-            "name": "Freight",
-            "description": "Freight: Sales measure. Logic: SUM ( fact_order_items[freight_value] )",
-            "displayFolder": "1 Sales",
-            "expression": "SUM ( fact_order_items[freight_value] )",
-            "formatString": "R$ #,0",
-            "lineageTag": "7309baa1-d2d4-4fc8-b275-f7aa3b2b5d9e"
-          },
-          {
-            "name": "Orders",
-            "description": "Orders: Sales measure. Logic: COUNTROWS ( fact_orders )",
-            "displayFolder": "1 Sales",
-            "expression": "COUNTROWS ( fact_orders )",
-            "formatString": "#,0",
-            "lineageTag": "b312ae41-ffc8-4f29-81d0-4cec4a0e0381"
-          },
-          {
-            "name": "Items Sold",
-            "description": "Items Sold: Sales measure. Logic: COUNTROWS ( fact_order_items )",
-            "displayFolder": "1 Sales",
-            "expression": "COUNTROWS ( fact_order_items )",
-            "formatString": "#,0",
-            "lineageTag": "9acc6306-bd16-4a5e-9d17-c3c4a5e03c83"
-          },
-          {
-            "name": "AOV",
-            "description": "Average order value (payment incl. freight).",
-            "displayFolder": "1 Sales",
-            "expression": "DIVIDE ( SUM ( fact_orders[payment_value] ), [Orders] )",
-            "formatString": "R$ #,0",
-            "lineageTag": "89f51114-5d5c-4cf3-ba2f-c21f0055e1b7"
-          },
-          {
-            "name": "Customers",
-            "description": "Customers: Sales measure. Logic: CALCULATE ( DISTINCTCOUNT ( dim_customer[customer_unique_id] ), fact_orders )",
-            "displayFolder": "1 Sales",
-            "expression": "CALCULATE ( DISTINCTCOUNT ( dim_customer[customer_unique_id] ), fact_orders )",
-            "formatString": "#,0",
-            "lineageTag": "12124608-6cec-43dd-8d53-49ac2073a2af"
-          },
-          {
-            "name": "Repeat Customer %",
-            "description": "Share of customers with 2+ orders.",
-            "displayFolder": "1 Sales",
-            "expression": [
-              "VAR t =",
-              "    ADDCOLUMNS (",
-              "        CALCULATETABLE ( VALUES ( dim_customer[customer_unique_id] ), fact_orders ),",
-              "        \"@n\", CALCULATE ( COUNTROWS ( fact_orders ) )",
-              "    )",
-              "RETURN",
-              "    DIVIDE ( COUNTROWS ( FILTER ( t, [@n] > 1 ) ), COUNTROWS ( t ) )"
-            ],
-            "formatString": "0.0%",
-            "lineageTag": "36abdb22-6553-4e70-98f5-7fb4c68930df"
-          },
-          {
-            "name": "GMV PY",
-            "description": "GMV PY: Sales measure. Logic: CALCULATE ( [GMV], SAMEPERIODLASTYEAR ( dim_date[date] ) )",
-            "displayFolder": "1 Sales",
-            "expression": "CALCULATE ( [GMV], SAMEPERIODLASTYEAR ( dim_date[date] ) )",
-            "formatString": "R$ #,0",
-            "lineageTag": "c9e41529-94dd-439c-90c8-d3b15e6bc517"
-          },
-          {
-            "name": "GMV YoY %",
-            "description": "GMV YoY %: Sales measure. Logic: IF ( NOT ISBLANK ( [GMV PY] ), DIVIDE ( [GMV] - [GMV PY], [GMV PY] ) )",
-            "displayFolder": "1 Sales",
-            "expression": "IF ( NOT ISBLANK ( [GMV PY] ), DIVIDE ( [GMV] - [GMV PY], [GMV PY] ) )",
-            "formatString": "0.0%",
-            "lineageTag": "fcc68a72-540b-449a-b8a6-7290c03603c9"
-          },
-          {
-            "name": "Freight % of GMV",
-            "description": "Freight % of GMV: Sales measure. Logic: DIVIDE ( [Freight], [GMV] )",
-            "displayFolder": "1 Sales",
-            "expression": "DIVIDE ( [Freight], [GMV] )",
-            "formatString": "0.0%",
-            "lineageTag": "1d89b42e-b18c-44cb-ad61-03d7e82574c0"
-          },
-          {
-            "name": "Delivered Orders",
-            "description": "Delivered Orders: Delivery measure. Logic: CALCULATE ( [Orders], fact_orders[is_delivered] = TRUE () )",
-            "displayFolder": "2 Delivery",
-            "expression": "CALCULATE ( [Orders], fact_orders[is_delivered] = TRUE () )",
-            "formatString": "#,0",
-            "lineageTag": "cf01cc94-f755-4ded-af40-19da7035cbaf"
-          },
-          {
-            "name": "Late Orders",
-            "description": "Late Orders: Delivery measure. Logic: CALCULATE ( [Orders], fact_orders[is_late] = TRUE () )",
-            "displayFolder": "2 Delivery",
-            "expression": "CALCULATE ( [Orders], fact_orders[is_late] = TRUE () )",
-            "formatString": "#,0",
-            "lineageTag": "ba840fc0-6a93-47a6-8259-dab0f4662143"
-          },
-          {
-            "name": "Late Rate %",
-            "description": "Delivered after the promised date.",
-            "displayFolder": "2 Delivery",
-            "expression": "DIVIDE ( [Late Orders], [Delivered Orders] )",
-            "formatString": "0.0%",
-            "lineageTag": "f965d209-9bec-4cec-934c-79381777dc90"
-          },
-          {
-            "name": "On-Time %",
-            "description": "OTIF proxy: delivered on or before the promised date.",
-            "displayFolder": "2 Delivery",
-            "expression": "1 - [Late Rate %]",
-            "formatString": "0.0%",
-            "lineageTag": "919c8991-2e4d-447e-adb8-cad70e9ba8b4"
-          },
-          {
-            "name": "Avg Delivery Days",
-            "description": "Avg Delivery Days: Delivery measure. Logic: CALCULATE ( AVERAGE ( fact_orders[delivery_days] ), fact_orders[is_delivered] = TRUE () )",
-            "displayFolder": "2 Delivery",
-            "expression": "CALCULATE ( AVERAGE ( fact_orders[delivery_days] ), fact_orders[is_delivered] = TRUE () )",
-            "formatString": "0.0",
-            "lineageTag": "b30e065c-32c3-4ae4-b523-0d6e81f752dd"
-          },
-          {
-            "name": "Avg Promised Days",
-            "description": "Avg Promised Days: Delivery measure. Logic: AVERAGE ( fact_orders[promised_days] )",
-            "displayFolder": "2 Delivery",
-            "expression": "AVERAGE ( fact_orders[promised_days] )",
-            "formatString": "0.0",
-            "lineageTag": "e490d9b0-9c7f-427d-bcc4-58d6c8f76bf8"
-          },
-          {
-            "name": "Avg Days Late (late orders)",
-            "description": "Avg Days Late (late orders): Delivery measure. Logic: CALCULATE ( AVERAGE ( fact_orders[delay_days] ), fact_orders[is_late] = TRUE () )",
-            "displayFolder": "2 Delivery",
-            "expression": "CALCULATE ( AVERAGE ( fact_orders[delay_days] ), fact_orders[is_late] = TRUE () )",
-            "formatString": "0.0",
-            "lineageTag": "2a8e90b4-74b4-4f60-b0ef-cb292cc21978"
-          },
-          {
-            "name": "Item Late Rate %",
-            "description": "Late rate at item level, for seller / product / route analysis.",
-            "displayFolder": "2 Delivery",
-            "expression": [
-              "DIVIDE (",
-              "    CALCULATE ( COUNTROWS ( fact_order_items ), fact_order_items[is_late] = TRUE () ),",
-              "    CALCULATE ( COUNTROWS ( fact_order_items ), NOT ISBLANK ( fact_order_items[is_late] ) )",
-              ")"
-            ],
-            "formatString": "0.0%",
-            "lineageTag": "6bc58c31-1c75-4ab2-994f-1635d0411b2c"
-          },
-          {
-            "name": "Avg Distance km",
-            "description": "Avg Distance km: Delivery measure. Logic: AVERAGE ( fact_order_items[distance_km] )",
-            "displayFolder": "2 Delivery",
-            "expression": "AVERAGE ( fact_order_items[distance_km] )",
-            "formatString": "#,0",
-            "lineageTag": "df1a96ef-9190-43ce-8f9f-be860df26f7b"
-          },
-          {
-            "name": "Avg Review",
-            "description": "Avg Review: Reviews measure. Logic: AVERAGE ( fact_orders[review_score] )",
-            "displayFolder": "3 Reviews",
-            "expression": "AVERAGE ( fact_orders[review_score] )",
-            "formatString": "0.00",
-            "lineageTag": "822dacbd-e9b0-4f3f-9ccd-fefc9bf2d2e2"
-          },
-          {
-            "name": "Avg Review On-Time",
-            "description": "Avg Review On-Time: Reviews measure. Logic: CALCULATE ( [Avg Review], fact_orders[is_late] = FALSE (), fact_orders[is_delivered] = TRUE () )",
-            "displayFolder": "3 Reviews",
-            "expression": "CALCULATE ( [Avg Review], fact_orders[is_late] = FALSE (), fact_orders[is_delivered] = TRUE () )",
-            "formatString": "0.00",
-            "lineageTag": "7ae993f2-8e8d-4b5d-82fb-506e85103268"
-          },
-          {
-            "name": "Avg Review Late",
-            "description": "Avg Review Late: Reviews measure. Logic: CALCULATE ( [Avg Review], fact_orders[is_late] = TRUE () )",
-            "displayFolder": "3 Reviews",
-            "expression": "CALCULATE ( [Avg Review], fact_orders[is_late] = TRUE () )",
-            "formatString": "0.00",
-            "lineageTag": "1d27fcb1-03f4-489a-8d5d-8ccd06effed8"
-          },
-          {
-            "name": "Review Gap (On-Time - Late)",
-            "description": "Review Gap (On-Time - Late): Reviews measure. Logic: [Avg Review On-Time] - [Avg Review Late]",
-            "displayFolder": "3 Reviews",
-            "expression": "[Avg Review On-Time] - [Avg Review Late]",
-            "formatString": "0.00",
-            "lineageTag": "4e9030aa-3571-4fee-acbe-dfe1dde3ea79"
-          },
-          {
-            "name": "Reviews",
-            "description": "Reviews: Reviews measure. Logic: CALCULATE ( [Orders], NOT ISBLANK ( fact_orders[review_score] ) )",
-            "displayFolder": "3 Reviews",
-            "expression": "CALCULATE ( [Orders], NOT ISBLANK ( fact_orders[review_score] ) )",
-            "formatString": "#,0",
-            "lineageTag": "63708281-fc0e-4db3-bfbd-b439ae2af6ee"
-          },
-          {
-            "name": "Bad Reviews",
-            "description": "1-2 star reviews.",
-            "displayFolder": "3 Reviews",
-            "expression": "CALCULATE ( [Orders], fact_orders[review_score] <= 2 )",
-            "formatString": "#,0",
-            "lineageTag": "7d5652f4-8124-4e07-a4c5-f5a2565f8169"
-          },
-          {
-            "name": "Bad Review %",
-            "description": "Bad Review %: Reviews measure. Logic: DIVIDE ( [Bad Reviews], [Reviews] )",
-            "displayFolder": "3 Reviews",
-            "expression": "DIVIDE ( [Bad Reviews], [Reviews] )",
-            "formatString": "0.0%",
-            "lineageTag": "f3a17923-8c71-4cc5-9d03-3eb282df5518"
-          },
-          {
-            "name": "Item Avg Review",
-            "description": "Item Avg Review: Reviews measure. Logic: AVERAGE ( fact_order_items[review_score] )",
-            "displayFolder": "3 Reviews",
-            "expression": "AVERAGE ( fact_order_items[review_score] )",
-            "formatString": "0.00",
-            "lineageTag": "ecbc61a1-23c9-42eb-ace7-a98d01d423b9"
-          },
-          {
-            "name": "NPS Proxy",
-            "description": "5 stars = promoter, 1-3 = detractor. Range -100..100.",
-            "displayFolder": "3 Reviews",
-            "expression": [
-              "VAR promoters = CALCULATE ( [Orders], fact_orders[review_score] = 5 )",
-              "VAR detractors = CALCULATE ( [Orders], fact_orders[review_score] <= 3 )",
-              "RETURN",
-              "    DIVIDE ( promoters - detractors, [Reviews] ) * 100"
-            ],
-            "formatString": "0",
-            "lineageTag": "2d9bae38-c40d-4f44-9589-cdea2afb92fe"
-          },
-          {
-            "name": "Bad Reviews from Late",
-            "description": "Bad Reviews from Late: Reviews measure. Logic: CALCULATE ( [Bad Reviews], fact_orders[is_late] = TRUE () )",
-            "displayFolder": "3 Reviews",
-            "expression": "CALCULATE ( [Bad Reviews], fact_orders[is_late] = TRUE () )",
-            "formatString": "#,0",
-            "lineageTag": "4e47fd4a-b541-449e-9152-4f8485b8842b"
-          },
-          {
-            "name": "Causal Effect (ATT)",
-            "description": "Propensity-score-matched effect of lateness on P(1-2 star review) from notebook 04.",
-            "displayFolder": "4 Impact",
-            "expression": "0.5324",
-            "formatString": "0.0%",
-            "lineageTag": "7836416f-bdfa-4e06-9507-2cf61d0487eb"
-          },
-          {
-            "name": "Late Reduction Target",
-            "description": "Late Reduction Target: Impact measure. Logic: SELECTEDVALUE ( 'Late Reduction %'[Late Reduction %], 0.25 )",
-            "displayFolder": "4 Impact",
-            "expression": "SELECTEDVALUE ( 'Late Reduction %'[Late Reduction %], 0.25 )",
-            "formatString": "0.0%",
-            "lineageTag": "6e959bfd-dba6-40a5-935b-a1ba7fb25b9f"
-          },
-          {
-            "name": "Late Orders Avoided",
-            "description": "Late Orders Avoided: Impact measure. Logic: [Late Orders] * [Late Reduction Target]",
-            "displayFolder": "4 Impact",
-            "expression": "[Late Orders] * [Late Reduction Target]",
-            "formatString": "#,0",
-            "lineageTag": "e8184a07-14d4-4be5-80ae-b7a79f058f37"
-          },
-          {
-            "name": "Bad Reviews Avoided",
-            "description": "Bad reviews removed if late deliveries fall by the selected %. Uses the causal estimate, not the raw gap.",
-            "displayFolder": "4 Impact",
-            "expression": "[Late Orders Avoided] * [Causal Effect (ATT)]",
-            "formatString": "#,0",
-            "lineageTag": "9cc34aad-f809-4c8a-8b2f-a30455bf86ea"
-          },
-          {
-            "name": "Projected Bad Review %",
-            "description": "Projected Bad Review %: Impact measure. Logic: DIVIDE ( [Bad Reviews] - [Bad Reviews Avoided], [Reviews] )",
-            "displayFolder": "4 Impact",
-            "expression": "DIVIDE ( [Bad Reviews] - [Bad Reviews Avoided], [Reviews] )",
-            "formatString": "0.0%",
-            "lineageTag": "eba1f118-a54e-4927-b569-4ab3d74c01fb"
-          },
-          {
-            "name": "Projected Avg Review",
-            "description": "Projected Avg Review: Impact measure. Logic: [Avg Review] + DIVIDE ( [Late Orders Avoided], [Reviews] ) * 2.007",
-            "displayFolder": "4 Impact",
-            "expression": "[Avg Review] + DIVIDE ( [Late Orders Avoided], [Reviews] ) * 2.007",
-            "formatString": "0.00",
-            "lineageTag": "c7f5de21-b031-436c-8358-ed0ce337a8c8"
-          },
-          {
-            "name": "Headline",
-            "description": "Headline: Labels measure. Logic: VAR gap = FORMAT ( [Review Gap (On-Time - Late)], \"0.0\" ) RETURN FORMAT ( [Late Rate %], \"0.0%\" ) & \" of orders arrive late, and those orders score \" & gap & \" stars lower. Late or",
-            "displayFolder": "5 Labels",
-            "expression": [
-              "VAR gap = FORMAT ( [Review Gap (On-Time - Late)], \"0.0\" )",
-              "RETURN",
-              "    FORMAT ( [Late Rate %], \"0.0%\" ) & \" of orders arrive late, and those orders score \" & gap",
-              "        & \" stars lower. Late orders are \" & FORMAT ( DIVIDE ( [Bad Reviews from Late], [Bad Reviews] ), \"0%\" )",
-              "        & \" of all 1-2 star reviews.\""
-            ],
-            "lineageTag": "e9ffb675-283a-4bd4-a448-174d7c2636af"
-          },
-          {
-            "name": "Late Rate % (trend)",
-            "description": "Hides months with too few orders (Sep-Dec 2016) so the trend line isn't distorted.",
-            "displayFolder": "6 Chart helpers",
-            "expression": "IF ( [Delivered Orders] >= 300, [Late Rate %] )",
-            "formatString": "0.0%",
-            "lineageTag": "d2161f08-789f-4d75-b1c2-abd2dd27bbd6"
-          },
-          {
-            "name": "Avg Delivery Days (trend)",
-            "description": "Avg Delivery Days (trend): Chart helpers measure. Logic: IF ( [Delivered Orders] >= 300, [Avg Delivery Days] )",
-            "displayFolder": "6 Chart helpers",
-            "expression": "IF ( [Delivered Orders] >= 300, [Avg Delivery Days] )",
-            "formatString": "0.0",
-            "lineageTag": "072238f7-ea98-4706-a5d3-91b77c62c051"
-          },
-          {
-            "name": "Avg Promised Days (trend)",
-            "description": "Avg Promised Days (trend): Chart helpers measure. Logic: IF ( [Delivered Orders] >= 300, [Avg Promised Days] )",
-            "displayFolder": "6 Chart helpers",
-            "expression": "IF ( [Delivered Orders] >= 300, [Avg Promised Days] )",
-            "formatString": "0.0",
-            "lineageTag": "87bec8de-33a9-4f1f-a421-2a5c8074d768"
-          },
-          {
-            "name": "Avg Review (delivered)",
-            "description": "Avg Review (delivered): Chart helpers measure. Logic: CALCULATE ( [Avg Review], fact_orders[is_delivered] = TRUE () )",
-            "displayFolder": "6 Chart helpers",
-            "expression": "CALCULATE ( [Avg Review], fact_orders[is_delivered] = TRUE () )",
-            "formatString": "0.00",
-            "lineageTag": "2d70cc34-0be7-4afa-b605-3ee3425f65a4"
-          },
-          {
-            "name": "Item Late Rate % (known distance)",
-            "description": "Item Late Rate % (known distance): Chart helpers measure. Logic: CALCULATE ( [Item Late Rate %], NOT ISBLANK ( fact_order_items[distance_km] ) )",
-            "displayFolder": "6 Chart helpers",
-            "expression": "CALCULATE ( [Item Late Rate %], NOT ISBLANK ( fact_order_items[distance_km] ) )",
-            "formatString": "0.0%",
-            "lineageTag": "0c4cc72e-e295-464f-bfcf-10c4f758d00e"
-          },
-          {
-            "name": "Seller Late Rate % (30+ items)",
-            "description": "Seller Late Rate % (30+ items): Chart helpers measure. Logic: IF ( [Items Sold] >= 30, [Item Late Rate %] )",
-            "displayFolder": "6 Chart helpers",
-            "expression": "IF ( [Items Sold] >= 30, [Item Late Rate %] )",
-            "formatString": "0.0%",
-            "lineageTag": "37de2663-7192-4cfc-93b4-0742c918993f"
-          },
-          {
-            "name": "Seller Avg Review (30+ items)",
-            "description": "Seller Avg Review (30+ items): Chart helpers measure. Logic: IF ( [Items Sold] >= 30, [Item Avg Review] )",
-            "displayFolder": "6 Chart helpers",
-            "expression": "IF ( [Items Sold] >= 30, [Item Avg Review] )",
-            "formatString": "0.00",
-            "lineageTag": "8398f1a2-8776-411d-8eee-ed2b5863586e"
-          },
-          {
-            "name": "Data Note",
-            "description": "Data Note: Labels measure. Logic: \"Orders: \" & FORMAT ( [Orders], \"#,0\" ) & \" | Sep 2016 - Oct 2018\"",
-            "displayFolder": "5 Labels",
-            "expression": "\"Orders: \" & FORMAT ( [Orders], \"#,0\" ) & \"  |  Sep 2016 - Oct 2018\"",
-            "lineageTag": "328ba48c-b0b8-4750-a3f7-7018de443c0b"
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isAvailableInMdx": false,
+            "annotations": [
+              {
+                "name": "BestPracticeAnalyzer_IgnoreRules",
+                "value": "{\"RuleIDs\": [\"UNNECESSARY_COLUMNS\"]}"
+              }
+            ]
           }
         ],
         "partitions": [
@@ -563,9 +33,490 @@
             "name": "_Measures",
             "mode": "import",
             "source": {
-              "expression": "let Src = #table(type table [x = text], {}) in Src",
-              "type": "m"
+              "type": "m",
+              "expression": [
+                "let Src = #table(type table [x = text], {}) in Src"
+              ]
             }
+          }
+        ],
+        "measures": [
+          {
+            "name": "GMV",
+            "expression": [
+              "SUM ( fact_order_items[price] )"
+            ],
+            "formatString": "R$ #,0",
+            "displayFolder": "1 Sales",
+            "description": "Gross merchandise value: sum of item prices (excl. freight)."
+          },
+          {
+            "name": "Freight",
+            "expression": [
+              "SUM ( fact_order_items[freight_value] )"
+            ],
+            "formatString": "R$ #,0",
+            "displayFolder": "1 Sales",
+            "description": "Freight: Sales measure. Logic: SUM ( fact_order_items[freight_value] )"
+          },
+          {
+            "name": "Orders",
+            "expression": [
+              "COUNTROWS ( fact_orders )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "1 Sales",
+            "description": "Orders: Sales measure. Logic: COUNTROWS ( fact_orders )"
+          },
+          {
+            "name": "Items Sold",
+            "expression": [
+              "COUNTROWS ( fact_order_items )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "1 Sales",
+            "description": "Items Sold: Sales measure. Logic: COUNTROWS ( fact_order_items )"
+          },
+          {
+            "name": "AOV",
+            "expression": [
+              "DIVIDE ( SUM ( fact_orders[payment_value] ), [Orders] )"
+            ],
+            "formatString": "R$ #,0",
+            "displayFolder": "1 Sales",
+            "description": "Average order value (payment incl. freight)."
+          },
+          {
+            "name": "Customers",
+            "expression": [
+              "CALCULATE ( DISTINCTCOUNT ( dim_customer[customer_unique_key] ), fact_orders )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "1 Sales",
+            "description": "Customers: Sales measure. Logic: CALCULATE ( DISTINCTCOUNT ( dim_customer[customer_unique_key] ), fact_orders )"
+          },
+          {
+            "name": "Repeat Customer %",
+            "expression": [
+              "VAR t =",
+              "    ADDCOLUMNS (",
+              "        CALCULATETABLE ( VALUES ( dim_customer[customer_unique_key] ), fact_orders ),",
+              "        \"@n\", CALCULATE ( COUNTROWS ( fact_orders ) )",
+              "    )",
+              "RETURN",
+              "    DIVIDE ( COUNTROWS ( FILTER ( t, [@n] > 1 ) ), COUNTROWS ( t ) )"
+            ],
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "displayFolder": "1 Sales",
+            "description": "Share of customers with 2+ orders."
+          },
+          {
+            "name": "GMV PY",
+            "expression": [
+              "CALCULATE ( [GMV], SAMEPERIODLASTYEAR ( dim_date[date] ) )"
+            ],
+            "formatString": "R$ #,0",
+            "displayFolder": "1 Sales",
+            "description": "GMV PY: Sales measure. Logic: CALCULATE ( [GMV], SAMEPERIODLASTYEAR ( dim_date[date] ) )"
+          },
+          {
+            "name": "GMV YoY %",
+            "expression": [
+              "IF ( NOT ISBLANK ( [GMV PY] ), DIVIDE ( [GMV] - [GMV PY], [GMV PY] ) )"
+            ],
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "displayFolder": "1 Sales",
+            "description": "GMV YoY %: Sales measure. Logic: IF ( NOT ISBLANK ( [GMV PY] ), DIVIDE ( [GMV] - [GMV PY], [GMV PY] ) )"
+          },
+          {
+            "name": "Freight % of GMV",
+            "expression": [
+              "DIVIDE ( [Freight], [GMV] )"
+            ],
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "displayFolder": "1 Sales",
+            "description": "Freight % of GMV: Sales measure. Logic: DIVIDE ( [Freight], [GMV] )"
+          },
+          {
+            "name": "Delivered Orders",
+            "expression": [
+              "CALCULATE ( [Orders], fact_orders[is_delivered] = TRUE () )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "2 Delivery",
+            "description": "Delivered Orders: Delivery measure. Logic: CALCULATE ( [Orders], fact_orders[is_delivered] = TRUE () )"
+          },
+          {
+            "name": "Late Orders",
+            "expression": [
+              "CALCULATE ( [Orders], fact_orders[is_late] = TRUE () )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "2 Delivery",
+            "description": "Late Orders: Delivery measure. Logic: CALCULATE ( [Orders], fact_orders[is_late] = TRUE () )"
+          },
+          {
+            "name": "Late Rate %",
+            "expression": [
+              "DIVIDE ( [Late Orders], [Delivered Orders] )"
+            ],
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "displayFolder": "2 Delivery",
+            "description": "Delivered after the promised date."
+          },
+          {
+            "name": "On-Time %",
+            "expression": [
+              "1 - [Late Rate %]"
+            ],
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "displayFolder": "2 Delivery",
+            "description": "OTIF proxy: delivered on or before the promised date."
+          },
+          {
+            "name": "Avg Delivery Days",
+            "expression": [
+              "CALCULATE ( AVERAGE ( fact_orders[delivery_days] ), fact_orders[is_delivered] = TRUE () )"
+            ],
+            "formatString": "#,0.0",
+            "displayFolder": "2 Delivery",
+            "description": "Avg Delivery Days: Delivery measure. Logic: CALCULATE ( AVERAGE ( fact_orders[delivery_days] ), fact_orders[is_delivered] = TRUE () )"
+          },
+          {
+            "name": "Avg Promised Days",
+            "expression": [
+              "AVERAGE ( fact_orders[promised_days] )"
+            ],
+            "formatString": "#,0.0",
+            "displayFolder": "2 Delivery",
+            "description": "Avg Promised Days: Delivery measure. Logic: AVERAGE ( fact_orders[promised_days] )"
+          },
+          {
+            "name": "Avg Days Late (late orders)",
+            "expression": [
+              "CALCULATE ( AVERAGE ( fact_orders[delay_days] ), fact_orders[is_late] = TRUE () )"
+            ],
+            "formatString": "#,0.0",
+            "displayFolder": "2 Delivery",
+            "description": "Avg Days Late (late orders): Delivery measure. Logic: CALCULATE ( AVERAGE ( fact_orders[delay_days] ), fact_orders[is_late] = TRUE () )"
+          },
+          {
+            "name": "Item Late Rate %",
+            "expression": [
+              "DIVIDE (",
+              "    CALCULATE ( COUNTROWS ( fact_order_items ), fact_order_items[is_late] = TRUE () ),",
+              "    CALCULATE ( COUNTROWS ( fact_order_items ), NOT ISBLANK ( fact_order_items[is_late] ) )",
+              ")"
+            ],
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "displayFolder": "2 Delivery",
+            "description": "Late rate at item level, for seller / product / route analysis."
+          },
+          {
+            "name": "Avg Distance km",
+            "expression": [
+              "AVERAGE ( fact_order_items[distance_km] )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "2 Delivery",
+            "description": "Avg Distance km: Delivery measure. Logic: AVERAGE ( fact_order_items[distance_km] )"
+          },
+          {
+            "name": "Avg Review",
+            "expression": [
+              "AVERAGE ( fact_orders[review_score] )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "3 Reviews",
+            "description": "Avg Review: Reviews measure. Logic: AVERAGE ( fact_orders[review_score] )",
+            "annotations": [
+              {
+                "name": "BestPracticeAnalyzer_IgnoreRules",
+                "value": "{\"RuleIDs\": [\"INTEGER_FORMATTING\"]}"
+              }
+            ]
+          },
+          {
+            "name": "Avg Review On-Time",
+            "expression": [
+              "CALCULATE ( [Avg Review], fact_orders[is_late] = FALSE (), fact_orders[is_delivered] = TRUE () )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "3 Reviews",
+            "description": "Avg Review On-Time: Reviews measure. Logic: CALCULATE ( [Avg Review], fact_orders[is_late] = FALSE (), fact_orders[is_delivered] = TRUE () )",
+            "annotations": [
+              {
+                "name": "BestPracticeAnalyzer_IgnoreRules",
+                "value": "{\"RuleIDs\": [\"INTEGER_FORMATTING\"]}"
+              }
+            ]
+          },
+          {
+            "name": "Avg Review Late",
+            "expression": [
+              "CALCULATE ( [Avg Review], fact_orders[is_late] = TRUE () )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "3 Reviews",
+            "description": "Avg Review Late: Reviews measure. Logic: CALCULATE ( [Avg Review], fact_orders[is_late] = TRUE () )",
+            "annotations": [
+              {
+                "name": "BestPracticeAnalyzer_IgnoreRules",
+                "value": "{\"RuleIDs\": [\"INTEGER_FORMATTING\"]}"
+              }
+            ]
+          },
+          {
+            "name": "Review Gap (On-Time - Late)",
+            "expression": [
+              "[Avg Review On-Time] - [Avg Review Late]"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "3 Reviews",
+            "description": "Review Gap (On-Time - Late): Reviews measure. Logic: [Avg Review On-Time] - [Avg Review Late]",
+            "annotations": [
+              {
+                "name": "BestPracticeAnalyzer_IgnoreRules",
+                "value": "{\"RuleIDs\": [\"INTEGER_FORMATTING\"]}"
+              }
+            ]
+          },
+          {
+            "name": "Reviews",
+            "expression": [
+              "CALCULATE ( [Orders], NOT ISBLANK ( fact_orders[review_score] ) )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "3 Reviews",
+            "description": "Reviews: Reviews measure. Logic: CALCULATE ( [Orders], NOT ISBLANK ( fact_orders[review_score] ) )"
+          },
+          {
+            "name": "Bad Reviews",
+            "expression": [
+              "CALCULATE ( [Orders], fact_orders[review_score] <= 2 )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "3 Reviews",
+            "description": "1-2 star reviews."
+          },
+          {
+            "name": "Bad Review %",
+            "expression": [
+              "DIVIDE ( [Bad Reviews], [Reviews] )"
+            ],
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "displayFolder": "3 Reviews",
+            "description": "Bad Review %: Reviews measure. Logic: DIVIDE ( [Bad Reviews], [Reviews] )"
+          },
+          {
+            "name": "Item Avg Review",
+            "expression": [
+              "AVERAGE ( fact_order_items[review_score] )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "3 Reviews",
+            "description": "Item Avg Review: Reviews measure. Logic: AVERAGE ( fact_order_items[review_score] )",
+            "annotations": [
+              {
+                "name": "BestPracticeAnalyzer_IgnoreRules",
+                "value": "{\"RuleIDs\": [\"INTEGER_FORMATTING\"]}"
+              }
+            ]
+          },
+          {
+            "name": "NPS Proxy",
+            "expression": [
+              "VAR promoters = CALCULATE ( [Orders], fact_orders[review_score] = 5 )",
+              "VAR detractors = CALCULATE ( [Orders], fact_orders[review_score] <= 3 )",
+              "RETURN",
+              "    DIVIDE ( promoters - detractors, [Reviews] ) * 100"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "3 Reviews",
+            "description": "5 stars = promoter, 1-3 = detractor. Range -100..100."
+          },
+          {
+            "name": "Bad Reviews from Late",
+            "expression": [
+              "CALCULATE ( [Bad Reviews], fact_orders[is_late] = TRUE () )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "3 Reviews",
+            "description": "Bad Reviews from Late: Reviews measure. Logic: CALCULATE ( [Bad Reviews], fact_orders[is_late] = TRUE () )"
+          },
+          {
+            "name": "Causal Effect (ATT)",
+            "expression": [
+              "0.5324"
+            ],
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "displayFolder": "4 Impact",
+            "description": "Propensity-score-matched effect of lateness on P(1-2 star review) from notebook 04."
+          },
+          {
+            "name": "Late Reduction Target",
+            "expression": [
+              "SELECTEDVALUE ( 'Late Reduction %'[Late Reduction %], 0.25 )"
+            ],
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "displayFolder": "4 Impact",
+            "description": "Late Reduction Target: Impact measure. Logic: SELECTEDVALUE ( 'Late Reduction %'[Late Reduction %], 0.25 )"
+          },
+          {
+            "name": "Late Orders Avoided",
+            "expression": [
+              "[Late Orders] * [Late Reduction Target]"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "4 Impact",
+            "description": "Late Orders Avoided: Impact measure. Logic: [Late Orders] * [Late Reduction Target]"
+          },
+          {
+            "name": "Bad Reviews Avoided",
+            "expression": [
+              "[Late Orders Avoided] * [Causal Effect (ATT)]"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "4 Impact",
+            "description": "Bad reviews removed if late deliveries fall by the selected %. Uses the causal estimate, not the raw gap."
+          },
+          {
+            "name": "Projected Bad Review %",
+            "expression": [
+              "DIVIDE ( [Bad Reviews] - [Bad Reviews Avoided], [Reviews] )"
+            ],
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "displayFolder": "4 Impact",
+            "description": "Projected Bad Review %: Impact measure. Logic: DIVIDE ( [Bad Reviews] - [Bad Reviews Avoided], [Reviews] )"
+          },
+          {
+            "name": "Projected Avg Review",
+            "expression": [
+              "[Avg Review] + DIVIDE ( [Late Orders Avoided], [Reviews] ) * 2.007"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "4 Impact",
+            "description": "Projected Avg Review: Impact measure. Logic: [Avg Review] + DIVIDE ( [Late Orders Avoided], [Reviews] ) * 2.007",
+            "annotations": [
+              {
+                "name": "BestPracticeAnalyzer_IgnoreRules",
+                "value": "{\"RuleIDs\": [\"INTEGER_FORMATTING\"]}"
+              }
+            ]
+          },
+          {
+            "name": "Headline",
+            "expression": [
+              "VAR gap = FORMAT ( [Review Gap (On-Time - Late)], \"0.0\" )",
+              "RETURN",
+              "    FORMAT ( [Late Rate %], \"0.0%\" ) & \" of orders arrive late, and those orders score \" & gap",
+              "        & \" stars lower. Late orders are \" & FORMAT ( DIVIDE ( [Bad Reviews from Late], [Bad Reviews] ), \"0%\" )",
+              "        & \" of all 1-2 star reviews.\""
+            ],
+            "displayFolder": "5 Labels",
+            "description": "Headline: Labels measure. Logic: VAR gap = FORMAT ( [Review Gap (On-Time - Late)], \"0.0\" ) RETURN FORMAT ( [Late Rate %], \"0.0%\" ) & \" of orders arrive late, and those orders score \" & gap & \" stars lower. Late or",
+            "annotations": [
+              {
+                "name": "BestPracticeAnalyzer_IgnoreRules",
+                "value": "{\"RuleIDs\": [\"PROVIDE_FORMAT_STRING_FOR_MEASURES\", \"INTEGER_FORMATTING\"]}"
+              }
+            ]
+          },
+          {
+            "name": "Late Rate % (trend)",
+            "expression": [
+              "IF ( [Delivered Orders] >= 300, [Late Rate %] )"
+            ],
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "displayFolder": "6 Chart helpers",
+            "description": "Hides months with too few orders (Sep-Dec 2016) so the trend line isn't distorted."
+          },
+          {
+            "name": "Avg Delivery Days (trend)",
+            "expression": [
+              "IF ( [Delivered Orders] >= 300, [Avg Delivery Days] )"
+            ],
+            "formatString": "#,0.0",
+            "displayFolder": "6 Chart helpers",
+            "description": "Avg Delivery Days (trend): Chart helpers measure. Logic: IF ( [Delivered Orders] >= 300, [Avg Delivery Days] )"
+          },
+          {
+            "name": "Avg Promised Days (trend)",
+            "expression": [
+              "IF ( [Delivered Orders] >= 300, [Avg Promised Days] )"
+            ],
+            "formatString": "#,0.0",
+            "displayFolder": "6 Chart helpers",
+            "description": "Avg Promised Days (trend): Chart helpers measure. Logic: IF ( [Delivered Orders] >= 300, [Avg Promised Days] )"
+          },
+          {
+            "name": "Avg Review (delivered)",
+            "expression": [
+              "CALCULATE ( [Avg Review], fact_orders[is_delivered] = TRUE () )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "6 Chart helpers",
+            "description": "Avg Review (delivered): Chart helpers measure. Logic: CALCULATE ( [Avg Review], fact_orders[is_delivered] = TRUE () )",
+            "annotations": [
+              {
+                "name": "BestPracticeAnalyzer_IgnoreRules",
+                "value": "{\"RuleIDs\": [\"INTEGER_FORMATTING\"]}"
+              }
+            ]
+          },
+          {
+            "name": "Item Late Rate % (known distance)",
+            "expression": [
+              "CALCULATE ( [Item Late Rate %], NOT ISBLANK ( fact_order_items[distance_km] ) )"
+            ],
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "displayFolder": "6 Chart helpers",
+            "description": "Item Late Rate % (known distance): Chart helpers measure. Logic: CALCULATE ( [Item Late Rate %], NOT ISBLANK ( fact_order_items[distance_km] ) )"
+          },
+          {
+            "name": "Seller Late Rate % (30+ items)",
+            "expression": [
+              "IF ( [Items Sold] >= 30, [Item Late Rate %] )"
+            ],
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "displayFolder": "6 Chart helpers",
+            "description": "Seller Late Rate % (30+ items): Chart helpers measure. Logic: IF ( [Items Sold] >= 30, [Item Late Rate %] )"
+          },
+          {
+            "name": "Seller Avg Review (30+ items)",
+            "expression": [
+              "IF ( [Items Sold] >= 30, [Item Avg Review] )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "6 Chart helpers",
+            "description": "Seller Avg Review (30+ items): Chart helpers measure. Logic: IF ( [Items Sold] >= 30, [Item Avg Review] )",
+            "annotations": [
+              {
+                "name": "BestPracticeAnalyzer_IgnoreRules",
+                "value": "{\"RuleIDs\": [\"INTEGER_FORMATTING\"]}"
+              }
+            ]
+          },
+          {
+            "name": "Data Note",
+            "expression": [
+              "\"Orders: \" & FORMAT ( [Orders], \"#,0\" ) & \"  |  Sep 2016 - Oct 2018\""
+            ],
+            "displayFolder": "5 Labels",
+            "description": "Data Note: Labels measure. Logic: \"Orders: \" & FORMAT ( [Orders], \"#,0\" ) & \" | Sep 2016 - Oct 2018\"",
+            "annotations": [
+              {
+                "name": "BestPracticeAnalyzer_IgnoreRules",
+                "value": "{\"RuleIDs\": [\"PROVIDE_FORMAT_STRING_FOR_MEASURES\", \"INTEGER_FORMATTING\"]}"
+              }
+            ]
+          }
+        ],
+        "description": "Home table for all DAX measures, organised in display folders (Sales, Delivery, Reviews, Impact, Labels, Chart helpers).",
+        "annotations": [
+          {
+            "name": "BestPracticeAnalyzer_IgnoreRules",
+            "value": "{\"RuleIDs\": [\"ENSURE_TABLES_HAVE_RELATIONSHIPS\"]}"
           }
         ]
       },
@@ -575,159 +526,161 @@
           {
             "name": "customer_key",
             "dataType": "int64",
-            "isHidden": true,
-            "lineageTag": "bfe00a3e-1216-45b9-8852-f3c1118b13e5",
             "sourceColumn": "customer_key",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isAvailableInMdx": false
           },
           {
             "name": "purchase_date_key",
             "dataType": "int64",
-            "isHidden": true,
-            "lineageTag": "60e8fa25-ed7c-49b8-ad4c-d9d81bdd6958",
             "sourceColumn": "purchase_date_key",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isAvailableInMdx": false
           },
           {
             "name": "order_status",
             "dataType": "string",
-            "lineageTag": "5e4f40ce-38b9-47fc-8d42-44e9866e7f8a",
             "sourceColumn": "order_status",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "description": "Order lifecycle status from Olist (delivered, shipped, canceled ...)."
           },
           {
             "name": "payment_type",
             "dataType": "string",
-            "lineageTag": "12914bd6-8306-4a39-8ef2-9d35d0f9a064",
             "sourceColumn": "payment_type",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "description": "Main payment method of the order."
           },
           {
             "name": "payment_installments",
             "dataType": "int64",
-            "formatString": "#,0",
-            "lineageTag": "28e0493e-2b2a-43ba-8243-86fc104bb792",
             "sourceColumn": "payment_installments",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "description": "Number of instalments chosen for the main payment."
           },
           {
             "name": "items_count",
             "dataType": "int64",
-            "formatString": "#,0",
-            "lineageTag": "04a7e930-80e2-4844-8faf-9c00866d8f10",
             "sourceColumn": "items_count",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "description": "Number of items in the order."
           },
           {
             "name": "item_value",
-            "dataType": "double",
-            "formatString": "R$ #,0",
-            "lineageTag": "d45b6498-0796-4462-97ce-55b398798240",
+            "dataType": "decimal",
             "sourceColumn": "item_value",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "R$ #,0",
+            "description": "Sum of item prices in the order (R$)."
           },
           {
             "name": "freight_value",
-            "dataType": "double",
-            "formatString": "R$ #,0",
-            "lineageTag": "268080db-d106-482d-9f14-83155bb744b5",
+            "dataType": "decimal",
             "sourceColumn": "freight_value",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "R$ #,0",
+            "description": "Freight charged (R$)."
           },
           {
             "name": "payment_value",
-            "dataType": "double",
-            "formatString": "R$ #,0",
-            "lineageTag": "296a624d-5f94-4104-8dfc-7602d6f37982",
+            "dataType": "decimal",
             "sourceColumn": "payment_value",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "R$ #,0",
+            "isHidden": true,
+            "isAvailableInMdx": false
           },
           {
             "name": "is_delivered",
             "dataType": "boolean",
-            "lineageTag": "fbd0ca0a-37d9-4c96-91dc-dc4c78a08681",
             "sourceColumn": "is_delivered",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "description": "TRUE when the order reached the customer."
           },
           {
             "name": "is_late",
             "dataType": "boolean",
-            "lineageTag": "b21e192b-dd22-4385-a5f6-e9e5057ba804",
             "sourceColumn": "is_late",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "description": "TRUE when delivered after the estimated (promised) delivery date."
           },
           {
             "name": "delivery_days",
-            "dataType": "double",
-            "formatString": "0.0",
-            "lineageTag": "a33c81c1-1257-49c8-99fa-def112e3c079",
+            "dataType": "decimal",
             "sourceColumn": "delivery_days",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "0.0",
+            "isHidden": true,
+            "isAvailableInMdx": false
           },
           {
             "name": "delay_days",
             "dataType": "int64",
-            "formatString": "#,0",
-            "lineageTag": "cc7a93ad-9a43-47b4-b0fc-f0541c4f85c7",
             "sourceColumn": "delay_days",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "isHidden": true,
+            "isAvailableInMdx": false
           },
           {
             "name": "promised_days",
             "dataType": "int64",
-            "formatString": "#,0",
-            "lineageTag": "bddce76c-3ae4-4d2d-9c5e-82030124599d",
             "sourceColumn": "promised_days",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "isHidden": true,
+            "isAvailableInMdx": false
           },
           {
             "name": "review_score",
             "dataType": "int64",
-            "formatString": "0",
-            "lineageTag": "d743265b-38a6-4bbf-bcb5-4a8b75c28f81",
             "sourceColumn": "review_score",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true,
+            "isAvailableInMdx": false
           },
           {
             "name": "delivery_status",
             "dataType": "string",
-            "lineageTag": "f34c6902-5116-45be-9308-a94f282b787a",
             "sourceColumn": "delivery_status",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "description": "On time / Late / Not delivered - computed in the Gold layer."
           },
           {
             "name": "delay_bucket",
             "dataType": "string",
-            "lineageTag": "1f34774d-7896-428f-bf7b-b5017c5fae64",
             "sourceColumn": "delay_bucket",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "description": "Banded delay_days for the review-vs-delay chart (computed in Gold)."
           }
         ],
-        "lineageTag": "816662fd-5e1c-40d9-b5cb-89aa00d82d96",
         "partitions": [
           {
             "name": "fact_orders",
             "mode": "import",
             "source": {
+              "type": "m",
               "expression": [
                 "let",
                 "    Src = Parquet.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/gold/fact_orders.parquet\")),",
-                "    Kept = Table.SelectColumns(Src, {\"customer_key\", \"purchase_date_key\", \"order_status\", \"payment_type\", \"payment_installments\", \"items_count\", \"item_value\", \"freight_value\", \"payment_value\", \"is_delivered\", \"is_late\", \"delivery_days\", \"delay_days\", \"promised_days\", \"review_score\"}),",
-                "    Status = Table.AddColumn(Kept, \"delivery_status\", each if [is_delivered] <> true then \"Not delivered\"",
-                "                 else if [is_late] = true then \"Late\" else \"On time\", type text),",
-                "    Bucket = Table.AddColumn(Status, \"delay_bucket\", each",
-                "        let x = [delay_days] in",
-                "        if x = null then null else if x <= -15 then \"1. 15+ days early\" else if x <= -8 then \"2. 8-14 early\"",
-                "        else if x <= -1 then \"3. 1-7 early\" else if x = 0 then \"4. On the day\" else if x <= 3 then \"5. 1-3 late\"",
-                "        else if x <= 7 then \"6. 4-7 late\" else if x <= 14 then \"7. 8-14 late\" else \"8. 15+ late\", type text),",
-                "    Final = Table.TransformColumnTypes(Bucket, {{\"review_score\", Int64.Type}, {\"delay_days\", Int64.Type},",
-                "                 {\"promised_days\", Int64.Type}, {\"payment_installments\", Int64.Type}}),",
-                "    Result = Final",
+                "    Kept = Table.SelectColumns(Src, {\"customer_key\", \"purchase_date_key\", \"order_status\", \"payment_type\", \"payment_installments\", \"items_count\", \"item_value\", \"freight_value\", \"payment_value\", \"is_delivered\", \"is_late\", \"delivery_days\", \"delay_days\", \"promised_days\", \"review_score\", \"delivery_status\", \"delay_bucket\"}),",
+                "    Result = Kept",
                 "in",
                 "    Result"
-              ],
-              "type": "m"
+              ]
             }
+          }
+        ],
+        "description": "One row per order (99,441). Grain: order. Delivery timing, lateness flag, payment and the order's review score.",
+        "annotations": [
+          {
+            "name": "BestPracticeAnalyzer_IgnoreRules",
+            "value": "{\"RuleIDs\": [\"FIRST_LETTER_OF_OBJECTS_MUST_BE_CAPITALIZED\"]}"
           }
         ]
       },
@@ -737,103 +690,108 @@
           {
             "name": "customer_key",
             "dataType": "int64",
-            "isHidden": true,
-            "lineageTag": "583198a8-6bb0-4905-8f7d-ba00a50e0a9a",
             "sourceColumn": "customer_key",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isAvailableInMdx": false
           },
           {
             "name": "seller_key",
             "dataType": "int64",
-            "isHidden": true,
-            "lineageTag": "e1ef2484-cab5-4173-b3e3-c9704ad38750",
             "sourceColumn": "seller_key",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isAvailableInMdx": false
           },
           {
             "name": "product_key",
             "dataType": "int64",
-            "isHidden": true,
-            "lineageTag": "781ba685-f65d-4495-b2b9-e4f296b613e3",
             "sourceColumn": "product_key",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isAvailableInMdx": false
           },
           {
             "name": "purchase_date_key",
             "dataType": "int64",
-            "isHidden": true,
-            "lineageTag": "21ee6b5c-0507-4b87-a565-354e74f4a83e",
             "sourceColumn": "purchase_date_key",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isAvailableInMdx": false
           },
           {
             "name": "price",
-            "dataType": "double",
-            "formatString": "R$ #,0",
-            "lineageTag": "e7818437-2f04-4ce0-9fd9-ca56d6fe98b8",
+            "dataType": "decimal",
             "sourceColumn": "price",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "R$ #,0",
+            "isHidden": true,
+            "isAvailableInMdx": false
           },
           {
             "name": "freight_value",
-            "dataType": "double",
-            "formatString": "R$ #,0",
-            "lineageTag": "fea99621-ec14-406f-9117-f438d7ba2660",
+            "dataType": "decimal",
             "sourceColumn": "freight_value",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "R$ #,0",
+            "isHidden": true,
+            "isAvailableInMdx": false
           },
           {
             "name": "is_late",
             "dataType": "boolean",
-            "lineageTag": "b3b83629-26a1-483b-bc97-7f1fd13b7e71",
             "sourceColumn": "is_late",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "description": "TRUE when delivered after the estimated (promised) delivery date."
           },
           {
             "name": "review_score",
             "dataType": "int64",
-            "formatString": "0",
-            "lineageTag": "541b29b0-a873-4009-90a8-eb539c12fc8a",
             "sourceColumn": "review_score",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true,
+            "isAvailableInMdx": false
           },
           {
             "name": "distance_km",
-            "dataType": "double",
-            "formatString": "#,0",
-            "lineageTag": "5add85a7-ea4f-41e6-8bd5-9377670ff207",
+            "dataType": "decimal",
             "sourceColumn": "distance_km",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "isHidden": true,
+            "isAvailableInMdx": false
           },
           {
             "name": "distance_band",
             "dataType": "string",
-            "lineageTag": "81ecf07c-0e40-482c-a475-f5261b264345",
             "sourceColumn": "distance_band",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "description": "Banded seller-customer distance (computed in Gold)."
           }
         ],
-        "lineageTag": "74224ddd-a31b-4dde-9472-a76798c9ef5d",
         "partitions": [
           {
             "name": "fact_order_items",
             "mode": "import",
             "source": {
+              "type": "m",
               "expression": [
                 "let",
                 "    Src = Parquet.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/gold/fact_order_items.parquet\")),",
-                "    Kept = Table.SelectColumns(Src, {\"customer_key\", \"seller_key\", \"product_key\", \"purchase_date_key\", \"price\", \"freight_value\", \"is_late\", \"review_score\", \"distance_km\"}),",
-                "    Band = Table.AddColumn(Kept, \"distance_band\", each",
-                "        let x = [distance_km] in if x = null then \"Unknown\" else if x < 100 then \"1. <100 km\"",
-                "        else if x < 500 then \"2. 100-500 km\" else if x < 1000 then \"3. 500-1,000 km\"",
-                "        else if x < 2000 then \"4. 1,000-2,000 km\" else \"5. 2,000+ km\", type text),",
-                "    Final = Table.TransformColumnTypes(Band, {{\"review_score\", Int64.Type}}),",
-                "    Result = Final",
+                "    Kept = Table.SelectColumns(Src, {\"customer_key\", \"seller_key\", \"product_key\", \"purchase_date_key\", \"price\", \"freight_value\", \"is_late\", \"review_score\", \"distance_km\", \"distance_band\"}),",
+                "    Result = Kept",
                 "in",
                 "    Result"
-              ],
-              "type": "m"
+              ]
             }
+          }
+        ],
+        "description": "One row per order item (112,650). Grain: item. Price, freight, seller-customer distance and the order's review.",
+        "annotations": [
+          {
+            "name": "BestPracticeAnalyzer_IgnoreRules",
+            "value": "{\"RuleIDs\": [\"FIRST_LETTER_OF_OBJECTS_MUST_BE_CAPITALIZED\"]}"
           }
         ]
       },
@@ -843,41 +801,59 @@
           {
             "name": "customer_key",
             "dataType": "int64",
-            "isHidden": true,
-            "lineageTag": "703a58a8-e39b-4859-8c3d-9a0f046e4e37",
             "sourceColumn": "customer_key",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isKey": true,
+            "isAvailableInMdx": false
           },
           {
-            "name": "customer_unique_id",
-            "dataType": "string",
+            "name": "customer_unique_key",
+            "dataType": "int64",
+            "sourceColumn": "customer_unique_key",
+            "summarizeBy": "none",
             "isHidden": true,
-            "lineageTag": "f49ba488-f3da-4913-857b-8d1cd1e9b171",
-            "sourceColumn": "customer_unique_id",
-            "summarizeBy": "none"
+            "isAvailableInMdx": false
           },
           {
             "name": "customer_city",
-            "dataCategory": "City",
             "dataType": "string",
-            "lineageTag": "b2a20617-c99c-4c26-8c1e-8f3bb48b6797",
             "sourceColumn": "customer_city",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "dataCategory": "City",
+            "description": "Customer city."
           },
           {
             "name": "customer_state",
-            "dataCategory": "StateOrProvince",
             "dataType": "string",
-            "lineageTag": "89dbdb73-a0c7-4125-bd9b-bbab4fc00659",
             "sourceColumn": "customer_state",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "dataCategory": "StateOrProvince",
+            "description": "Customer state (UF)."
           },
           {
             "name": "customer_region",
             "dataType": "string",
-            "lineageTag": "29cf2bf2-850b-4c0d-990a-37ff6517e772",
             "sourceColumn": "customer_region",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "description": "Customer macro-region of Brazil; also the RLS filter column."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_customer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Src = Parquet.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/gold/dim_customer.parquet\")),",
+                "    Kept = Table.SelectColumns(Src, {\"customer_key\", \"customer_unique_key\", \"customer_city\", \"customer_state\", \"customer_region\"}),",
+                "    Result = Kept",
+                "in",
+                "    Result"
+              ]
+            }
           }
         ],
         "hierarchies": [
@@ -886,42 +862,27 @@
             "levels": [
               {
                 "name": "Region",
-                "column": "customer_region",
-                "lineageTag": "31c1f8f8-8a29-4d4a-a074-9f0ec353ffb3",
-                "ordinal": 0
+                "ordinal": 0,
+                "column": "customer_region"
               },
               {
                 "name": "State",
-                "column": "customer_state",
-                "lineageTag": "04359ffe-411c-498b-8fb9-835502ec6fe8",
-                "ordinal": 1
+                "ordinal": 1,
+                "column": "customer_state"
               },
               {
                 "name": "City",
-                "column": "customer_city",
-                "lineageTag": "7e90eec0-b38c-464a-ae06-0f6f33bf3821",
-                "ordinal": 2
+                "ordinal": 2,
+                "column": "customer_city"
               }
-            ],
-            "lineageTag": "a34554e3-79ee-4ff7-8939-0a37128844c4"
+            ]
           }
         ],
-        "lineageTag": "6b1d8f69-cee0-4d71-b1a9-65612d25f04d",
-        "partitions": [
+        "description": "Customer dimension (unique customer). Carries the Region > State > City geography used for drill-down and RLS.",
+        "annotations": [
           {
-            "name": "dim_customer",
-            "mode": "import",
-            "source": {
-              "expression": [
-                "let",
-                "    Src = Parquet.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/gold/dim_customer.parquet\")),",
-                "    Kept = Table.SelectColumns(Src, {\"customer_key\", \"customer_unique_id\", \"customer_city\", \"customer_state\", \"customer_region\"}),",
-                "    Result = Kept",
-                "in",
-                "    Result"
-              ],
-              "type": "m"
-            }
+            "name": "BestPracticeAnalyzer_IgnoreRules",
+            "value": "{\"RuleIDs\": [\"FIRST_LETTER_OF_OBJECTS_MUST_BE_CAPITALIZED\"]}"
           }
         ]
       },
@@ -931,60 +892,65 @@
           {
             "name": "seller_key",
             "dataType": "int64",
-            "isHidden": true,
-            "lineageTag": "3a616409-5adc-405c-98c2-62b07b3856ba",
             "sourceColumn": "seller_key",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isKey": true,
+            "isAvailableInMdx": false
           },
           {
             "name": "seller",
             "dataType": "string",
-            "lineageTag": "61e75f41-3fbb-4ced-98bc-cdfe4dd9d3cb",
             "sourceColumn": "seller",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "description": "Anonymised seller label (Seller 0001 ...)."
           },
           {
             "name": "seller_city",
-            "dataCategory": "City",
             "dataType": "string",
-            "lineageTag": "58eb5d6f-94ed-4ceb-934a-90f5b2e0c305",
             "sourceColumn": "seller_city",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "dataCategory": "City",
+            "description": "Seller city."
           },
           {
             "name": "seller_state",
-            "dataCategory": "StateOrProvince",
             "dataType": "string",
-            "lineageTag": "f8f38399-0ca2-407d-8e85-8b802e72f927",
             "sourceColumn": "seller_state",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "dataCategory": "StateOrProvince",
+            "description": "Seller state (UF)."
           },
           {
             "name": "seller_region",
             "dataType": "string",
-            "lineageTag": "5e8eb170-f9c2-47cf-a32b-4b0ca535b813",
             "sourceColumn": "seller_region",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "description": "Seller macro-region of Brazil."
           }
         ],
-        "lineageTag": "961c3027-b1fd-40b7-a9a5-c6d0b11d8e0e",
         "partitions": [
           {
             "name": "dim_seller",
             "mode": "import",
             "source": {
+              "type": "m",
               "expression": [
                 "let",
                 "    Src = Parquet.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/gold/dim_seller.parquet\")),",
-                "    Kept = Table.SelectColumns(Src, {\"seller_key\", \"seller_city\", \"seller_state\", \"seller_region\"}),",
-                "    Label = Table.AddColumn(Kept, \"seller\", each \"Seller \" & Text.PadStart(Text.From([seller_key]), 4, \"0\"), type text),",
-                "    Final = Label,",
-                "    Result = Final",
+                "    Kept = Table.SelectColumns(Src, {\"seller_key\", \"seller\", \"seller_city\", \"seller_state\", \"seller_region\"}),",
+                "    Result = Kept",
                 "in",
                 "    Result"
-              ],
-              "type": "m"
+              ]
             }
+          }
+        ],
+        "description": "Seller dimension with an anonymised seller label and seller location.",
+        "annotations": [
+          {
+            "name": "BestPracticeAnalyzer_IgnoreRules",
+            "value": "{\"RuleIDs\": [\"FIRST_LETTER_OF_OBJECTS_MUST_BE_CAPITALIZED\"]}"
           }
         ]
       },
@@ -994,41 +960,42 @@
           {
             "name": "product_key",
             "dataType": "int64",
-            "isHidden": true,
-            "lineageTag": "1636e6fb-5a6d-4fe9-9ed7-2a27084a2866",
             "sourceColumn": "product_key",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isKey": true,
+            "isAvailableInMdx": false
           },
           {
             "name": "category",
             "dataType": "string",
-            "lineageTag": "a33c9282-0451-44ba-b51d-e98f7776165b",
             "sourceColumn": "category",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "description": "Product category translated to English."
           },
           {
             "name": "product_weight_g",
-            "dataType": "double",
-            "formatString": "#,0",
-            "lineageTag": "06846708-d99e-451b-be75-31dc4c50bc88",
+            "dataType": "decimal",
             "sourceColumn": "product_weight_g",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "description": "Product weight in grams."
           },
           {
             "name": "product_photos_qty",
-            "dataType": "double",
-            "formatString": "0",
-            "lineageTag": "2d70b764-5972-4d53-9d77-2f2c01faaf6a",
+            "dataType": "decimal",
             "sourceColumn": "product_photos_qty",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "0",
+            "description": "Number of product photos in the listing."
           }
         ],
-        "lineageTag": "1430fbda-11f6-4d4e-b671-4065e18b8421",
         "partitions": [
           {
             "name": "dim_product",
             "mode": "import",
             "source": {
+              "type": "m",
               "expression": [
                 "let",
                 "    Src = Parquet.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/gold/dim_product.parquet\")),",
@@ -1036,9 +1003,15 @@
                 "    Result = Kept",
                 "in",
                 "    Result"
-              ],
-              "type": "m"
+              ]
             }
+          }
+        ],
+        "description": "Product dimension with the English category name and physical attributes.",
+        "annotations": [
+          {
+            "name": "BestPracticeAnalyzer_IgnoreRules",
+            "value": "{\"RuleIDs\": [\"FIRST_LETTER_OF_OBJECTS_MUST_BE_CAPITALIZED\"]}"
           }
         ]
       },
@@ -1048,104 +1021,94 @@
           {
             "name": "date_key",
             "dataType": "int64",
-            "isHidden": true,
-            "lineageTag": "17e2526d-4581-48ac-b8e5-36df0de990aa",
             "sourceColumn": "date_key",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isAvailableInMdx": false
           },
           {
             "name": "date",
-            "annotations": [
-              {
-                "name": "UnderlyingDateTimeDataType",
-                "value": "Date"
-              }
-            ],
             "dataType": "dateTime",
-            "formatString": "dd mmm yyyy",
-            "isKey": true,
-            "lineageTag": "622a09c4-3363-4d5f-8547-dafa8a797f2b",
             "sourceColumn": "date",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "mm/dd/yyyy",
+            "isKey": true,
+            "description": "Calendar date."
           },
           {
             "name": "year",
             "dataType": "int64",
-            "formatString": "0",
-            "lineageTag": "ba2dc348-c824-46c5-9426-6d783e1e8f0d",
             "sourceColumn": "year",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "0",
+            "description": "Calendar year."
           },
           {
             "name": "quarter",
             "dataType": "string",
-            "lineageTag": "fe20acd1-cbaf-49f1-8e2b-20a1b3900ce1",
             "sourceColumn": "quarter",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "description": "Calendar quarter (Q1-Q4)."
           },
           {
             "name": "month_no",
             "dataType": "int64",
-            "isHidden": true,
-            "lineageTag": "0d8883fa-a281-43f0-a25a-f44626b5399e",
             "sourceColumn": "month_no",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true
           },
           {
             "name": "month",
             "dataType": "string",
-            "lineageTag": "9e8533c4-9694-45f7-83b7-b2cf057258fe",
-            "sortByColumn": "month_no",
             "sourceColumn": "month",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "sortByColumn": "month_no",
+            "description": "Month name (sorted by month number)."
           },
           {
             "name": "year_month_key",
             "dataType": "int64",
-            "isHidden": true,
-            "lineageTag": "54e6821a-3f4e-4548-93f4-87a54ad5e120",
             "sourceColumn": "year_month_key",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true
           },
           {
             "name": "year_month",
             "dataType": "string",
-            "lineageTag": "b39fef0c-62d5-4fe8-bd3b-b6cd8f674ac8",
-            "sortByColumn": "year_month_key",
             "sourceColumn": "year_month",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "sortByColumn": "year_month_key",
+            "description": "Year-month label, e.g. 2018-03 (sorted chronologically)."
           },
           {
             "name": "weekday_no",
             "dataType": "int64",
-            "isHidden": true,
-            "lineageTag": "d474162d-5fec-4c29-8cb1-43927ca28650",
             "sourceColumn": "weekday_no",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "isHidden": true
           },
           {
             "name": "weekday",
             "dataType": "string",
-            "lineageTag": "cf7a7c09-9e40-4112-b31f-0335a0faef41",
-            "sortByColumn": "weekday_no",
             "sourceColumn": "weekday",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "sortByColumn": "weekday_no",
+            "description": "Day of week (sorted Mon-Sun)."
           },
           {
             "name": "is_weekend",
             "dataType": "boolean",
-            "lineageTag": "16fdb233-6d9b-467b-a720-a8b3de73a771",
             "sourceColumn": "is_weekend",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "description": "TRUE on Saturday and Sunday."
           }
         ],
-        "dataCategory": "Time",
-        "lineageTag": "400d2926-a59e-4f1c-afca-ea11179751de",
         "partitions": [
           {
             "name": "dim_date",
             "mode": "import",
             "source": {
+              "type": "m",
               "expression": [
                 "let",
                 "    Src = Parquet.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/gold/dim_date.parquet\")),",
@@ -1155,9 +1118,16 @@
                 "    Result = Final",
                 "in",
                 "    Result"
-              ],
-              "type": "m"
+              ]
             }
+          }
+        ],
+        "dataCategory": "Time",
+        "description": "Calendar dimension (marked date table) used for all time intelligence.",
+        "annotations": [
+          {
+            "name": "BestPracticeAnalyzer_IgnoreRules",
+            "value": "{\"RuleIDs\": [\"FIRST_LETTER_OF_OBJECTS_MUST_BE_CAPITALIZED\"]}"
           }
         ]
       },
@@ -1166,28 +1136,34 @@
         "columns": [
           {
             "name": "Late Reduction %",
-            "dataType": "double",
-            "formatString": "0%",
-            "lineageTag": "75968188-0927-4be0-aa18-e864f3bd78a6",
+            "dataType": "decimal",
             "sourceColumn": "Late Reduction %",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "0%",
+            "description": "What-if value: fraction of late deliveries removed."
           }
         ],
-        "lineageTag": "e8e8661f-8255-4807-bac0-a4f6bcd55363",
         "partitions": [
           {
             "name": "Late Reduction %",
             "mode": "import",
             "source": {
+              "type": "m",
               "expression": [
                 "let",
                 "    Src = Table.FromList({0, 0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.75}, Splitter.SplitByNothing(), {\"Late Reduction %\"}),",
                 "    Result = Table.TransformColumnTypes(Src, {{\"Late Reduction %\", type number}})",
                 "in",
                 "    Result"
-              ],
-              "type": "m"
+              ]
             }
+          }
+        ],
+        "description": "What-if parameter: the share of late deliveries Olist could remove. Drives the Impact measures.",
+        "annotations": [
+          {
+            "name": "BestPracticeAnalyzer_IgnoreRules",
+            "value": "{\"RuleIDs\": [\"ENSURE_TABLES_HAVE_RELATIONSHIPS\"]}"
           }
         ]
       },
@@ -1197,25 +1173,26 @@
           {
             "name": "email",
             "dataType": "string",
-            "lineageTag": "10c9baed-35d3-4cdd-b3d3-46aeff8e321a",
             "sourceColumn": "email",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "description": "Manager sign-in e-mail (matched with USERPRINCIPALNAME).",
+            "isAvailableInMdx": false
           },
           {
             "name": "region",
             "dataType": "string",
-            "lineageTag": "86fdb6e4-0c64-42d3-b690-b5734b42897e",
             "sourceColumn": "region",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "description": "Region the manager is allowed to see.",
+            "isAvailableInMdx": false
           }
         ],
-        "isHidden": true,
-        "lineageTag": "3f84e731-a85e-485b-9e55-e12219afc868",
         "partitions": [
           {
             "name": "security_user_region",
             "mode": "import",
             "source": {
+              "type": "m",
               "expression": [
                 "let",
                 "    Src = #table(type table [email = text, region = text], {",
@@ -1224,9 +1201,167 @@
                 "        {\"manager.south@olist-demo.com\", \"South\"}})",
                 "in",
                 "    Src"
-              ],
-              "type": "m"
+              ]
             }
+          }
+        ],
+        "isHidden": true,
+        "annotations": [
+          {
+            "name": "BestPracticeAnalyzer_IgnoreRules",
+            "value": "{\"RuleIDs\": [\"FIRST_LETTER_OF_OBJECTS_MUST_BE_CAPITALIZED\", \"ENSURE_TABLES_HAVE_RELATIONSHIPS\"]}"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "r0",
+        "fromTable": "fact_orders",
+        "fromColumn": "customer_key",
+        "toTable": "dim_customer",
+        "toColumn": "customer_key"
+      },
+      {
+        "name": "r1",
+        "fromTable": "fact_orders",
+        "fromColumn": "purchase_date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "r2",
+        "fromTable": "fact_order_items",
+        "fromColumn": "customer_key",
+        "toTable": "dim_customer",
+        "toColumn": "customer_key"
+      },
+      {
+        "name": "r3",
+        "fromTable": "fact_order_items",
+        "fromColumn": "seller_key",
+        "toTable": "dim_seller",
+        "toColumn": "seller_key"
+      },
+      {
+        "name": "r4",
+        "fromTable": "fact_order_items",
+        "fromColumn": "product_key",
+        "toTable": "dim_product",
+        "toColumn": "product_key"
+      },
+      {
+        "name": "r5",
+        "fromTable": "fact_order_items",
+        "fromColumn": "purchase_date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ],
+    "roles": [
+      {
+        "name": "Region - North",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_customer",
+            "filterExpression": "dim_customer[customer_region] = \"North\""
+          }
+        ],
+        "annotations": [
+          {
+            "name": "BestPracticeAnalyzer_IgnoreRules",
+            "value": "{\"RuleIDs\": [\"REMOVE_ROLES_WITH_NO_MEMBERS\"]}"
+          }
+        ]
+      },
+      {
+        "name": "Region - Northeast",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_customer",
+            "filterExpression": "dim_customer[customer_region] = \"Northeast\""
+          }
+        ],
+        "annotations": [
+          {
+            "name": "BestPracticeAnalyzer_IgnoreRules",
+            "value": "{\"RuleIDs\": [\"REMOVE_ROLES_WITH_NO_MEMBERS\"]}"
+          }
+        ]
+      },
+      {
+        "name": "Region - Center-West",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_customer",
+            "filterExpression": "dim_customer[customer_region] = \"Center-West\""
+          }
+        ],
+        "annotations": [
+          {
+            "name": "BestPracticeAnalyzer_IgnoreRules",
+            "value": "{\"RuleIDs\": [\"REMOVE_ROLES_WITH_NO_MEMBERS\"]}"
+          }
+        ]
+      },
+      {
+        "name": "Region - Southeast",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_customer",
+            "filterExpression": "dim_customer[customer_region] = \"Southeast\""
+          }
+        ],
+        "annotations": [
+          {
+            "name": "BestPracticeAnalyzer_IgnoreRules",
+            "value": "{\"RuleIDs\": [\"REMOVE_ROLES_WITH_NO_MEMBERS\"]}"
+          }
+        ]
+      },
+      {
+        "name": "Region - South",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_customer",
+            "filterExpression": "dim_customer[customer_region] = \"South\""
+          }
+        ],
+        "annotations": [
+          {
+            "name": "BestPracticeAnalyzer_IgnoreRules",
+            "value": "{\"RuleIDs\": [\"REMOVE_ROLES_WITH_NO_MEMBERS\"]}"
+          }
+        ]
+      },
+      {
+        "name": "Regional Manager (dynamic)",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_customer",
+            "filterExpression": "dim_customer[customer_region] IN CALCULATETABLE ( VALUES ( security_user_region[region] ), security_user_region[email] = USERPRINCIPALNAME () )"
+          },
+          {
+            "name": "security_user_region",
+            "filterExpression": "FALSE ()"
+          }
+        ],
+        "annotations": [
+          {
+            "name": "BestPracticeAnalyzer_IgnoreRules",
+            "value": "{\"RuleIDs\": [\"REMOVE_ROLES_WITH_NO_MEMBERS\"]}"
           }
         ]
       }

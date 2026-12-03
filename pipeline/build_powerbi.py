@@ -78,10 +78,10 @@ measures = [
     ms("Orders", f"COUNTROWS ( {F} )", INT, "1 Sales"),
     ms("Items Sold", f"COUNTROWS ( {I} )", INT, "1 Sales"),
     ms("AOV", f"DIVIDE ( SUM ( {F}[payment_value] ), [Orders] )", CUR, "1 Sales", "Average order value (payment incl. freight)."),
-    ms("Customers", f"CALCULATE ( DISTINCTCOUNT ( dim_customer[customer_unique_id] ), {F} )", INT, "1 Sales"),
+    ms("Customers", f"CALCULATE ( DISTINCTCOUNT ( dim_customer[customer_unique_key] ), {F} )", INT, "1 Sales"),
     ms("Repeat Customer %", f"""VAR t =
     ADDCOLUMNS (
-        CALCULATETABLE ( VALUES ( dim_customer[customer_unique_id] ), {F} ),
+        CALCULATETABLE ( VALUES ( dim_customer[customer_unique_key] ), {F} ),
         "@n", CALCULATE ( COUNTROWS ( {F} ) )
     )
 RETURN
@@ -143,25 +143,7 @@ RETURN
 ]
 
 # ======================================================================= TABLES
-fo_steps = """
-    Status = Table.AddColumn(Kept, "delivery_status", each if [is_delivered] <> true then "Not delivered"
-                 else if [is_late] = true then "Late" else "On time", type text),
-    Bucket = Table.AddColumn(Status, "delay_bucket", each
-        let x = [delay_days] in
-        if x = null then null else if x <= -15 then "1. 15+ days early" else if x <= -8 then "2. 8-14 early"
-        else if x <= -1 then "3. 1-7 early" else if x = 0 then "4. On the day" else if x <= 3 then "5. 1-3 late"
-        else if x <= 7 then "6. 4-7 late" else if x <= 14 then "7. 8-14 late" else "8. 15+ late", type text),
-    Final = Table.TransformColumnTypes(Bucket, {{"review_score", Int64.Type}, {"delay_days", Int64.Type},
-                 {"promised_days", Int64.Type}, {"payment_installments", Int64.Type}, {"delivered_date_key", Int64.Type}}),"""
-fi_steps = """
-    Band = Table.AddColumn(Kept, "distance_band", each
-        let x = [distance_km] in if x = null then "Unknown" else if x < 100 then "1. <100 km"
-        else if x < 500 then "2. 100-500 km" else if x < 1000 then "3. 500-1,000 km"
-        else if x < 2000 then "4. 1,000-2,000 km" else "5. 2,000+ km", type text),
-    Final = Table.TransformColumnTypes(Band, {{"review_score", Int64.Type}}),"""
-ds_steps = """
-    Label = Table.AddColumn(Kept, "seller", each "Seller " & Text.PadStart(Text.From([seller_key]), 4, "0"), type text),
-    Final = Label,"""
+fo_steps = fi_steps = ds_steps = ""   # derived labels are computed in the Gold notebook (02), not in Power Query
 
 def opt_tables():
     return [
@@ -175,20 +157,19 @@ def opt_tables():
             col("review_score", "int64", "0"), col("delivery_status", "string"), col("delay_bucket", "string"),
         ], pq(F, ["customer_key","purchase_date_key","order_status","payment_type","payment_installments","items_count",
                   "item_value","freight_value","payment_value","is_delivered","is_late","delivery_days","delay_days",
-                  "promised_days","review_score","delivered_date_key"], fo_steps).replace(
-                  ', {"delivered_date_key", Int64.Type}', "").replace(', "delivered_date_key"', "")),
+                  "promised_days","review_score","delivery_status","delay_bucket"])),
         mtable(I, [
             col("customer_key", "int64", hidden=True), col("seller_key", "int64", hidden=True),
             col("product_key", "int64", hidden=True), col("purchase_date_key", "int64", hidden=True),
             col("price", "double", CUR), col("freight_value", "double", CUR), col("is_late", "boolean"),
             col("review_score", "int64", "0"), col("distance_km", "double", INT), col("distance_band", "string"),
         ], pq(I, ["customer_key","seller_key","product_key","purchase_date_key","price","freight_value","is_late",
-                  "review_score","distance_km"], fi_steps)),
+                  "review_score","distance_km","distance_band"])),
         mtable("dim_customer", [
-            col("customer_key", "int64", hidden=True), col("customer_unique_id", "string", hidden=True),
+            col("customer_key", "int64", hidden=True), col("customer_unique_key", "int64", hidden=True),
             col("customer_city", "string", cat="City"), col("customer_state", "string", cat="StateOrProvince"),
             col("customer_region", "string"),
-        ], pq("dim_customer", ["customer_key","customer_unique_id","customer_city","customer_state","customer_region"]),
+        ], pq("dim_customer", ["customer_key","customer_unique_key","customer_city","customer_state","customer_region"]),
            extra={"hierarchies": [{"name": "Geography", "levels": [
                {"name": "Region", "ordinal": 0, "column": "customer_region"},
                {"name": "State", "ordinal": 1, "column": "customer_state"},
@@ -196,7 +177,7 @@ def opt_tables():
         mtable("dim_seller", [
             col("seller_key", "int64", hidden=True), col("seller", "string"), col("seller_city", "string", cat="City"),
             col("seller_state", "string", cat="StateOrProvince"), col("seller_region", "string"),
-        ], pq("dim_seller", ["seller_key","seller_city","seller_state","seller_region"], ds_steps)),
+        ], pq("dim_seller", ["seller_key","seller","seller_city","seller_state","seller_region"])),
         mtable("dim_product", [
             col("product_key", "int64", hidden=True), col("category", "string"),
             col("product_weight_g", "double", INT), col("product_photos_qty", "double", "0"),
@@ -233,10 +214,10 @@ rels = [
 ]
 REGIONS = ["North", "Northeast", "Center-West", "Southeast", "South"]
 roles = [{"name": f"Region - {r}", "modelPermission": "read",
-          "tablePermissions": [{"name": "dim_customer", "filterExpression": f'[customer_region] = "{r}"'}]} for r in REGIONS]
+          "tablePermissions": [{"name": "dim_customer", "filterExpression": f'dim_customer[customer_region] = "{r}"'}]} for r in REGIONS]
 roles.append({"name": "Regional Manager (dynamic)", "modelPermission": "read", "tablePermissions": [
     {"name": "dim_customer", "filterExpression":
-     "[customer_region] IN CALCULATETABLE ( VALUES ( security_user_region[region] ), security_user_region[email] = USERPRINCIPALNAME () )"},
+     "dim_customer[customer_region] IN CALCULATETABLE ( VALUES ( security_user_region[region] ), security_user_region[email] = USERPRINCIPALNAME () )"},
     {"name": "security_user_region", "filterExpression": "FALSE ()"}]})
 
 
@@ -314,6 +295,9 @@ if not BEFORE:
         if t["name"] == "dim_date":
             for c in t["columns"]:
                 if c["name"] == "date": c["isKey"] = True
+if not BEFORE:
+    from bpa_fixes import apply_bpa_fixes
+    apply_bpa_fixes(model_obj)
 model = {"name": NAME, "compatibilityLevel": 1567, "model": model_obj}
 
 # ======================================================================= REPORT

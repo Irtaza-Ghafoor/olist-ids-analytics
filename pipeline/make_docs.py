@@ -65,7 +65,7 @@ para(d, f"{pct(C['late_rate'])} of delivered orders arrive after the promised da
 h(d, "What the evidence says")
 bullet(d, f" Propensity-score matching on 6,336 late/on-time pairs (max SMD {K['max_smd_after']:.3f}) shows lateness itself causes "
           f"{K['att_review']:.2f} stars (95% CI {K['att_review_ci'][0]:.2f} to {K['att_review_ci'][1]:.2f}) and +{K['att_bad']*100:.0f} pp bad-review risk; "
-          f"a doubly-robust AIPW estimate agrees ({K['aipw_review']:.2f}).", "Causal, not just correlation:")
+          f"a doubly-robust AIPW estimate agrees ({K['aipw_review']:.2f}). E-value {K['evalue_bad']:.1f}: a hidden confounder would need to be ~{K['evalue_bad']/K['rr_region_bench']:.0f}x stronger than region to explain it away.", "Causal, not just correlation:")
 bullet(d, f" Same-state orders get bad reviews {pct(B['rate_A'])} of the time vs {pct(B['rate_B'])} cross-state; "
           f"P(cross-state worse) = {B['p_B_worse']:.2f}, lift {pct(B['lift_mean'],0)} (95% CrI {pct(B['lift_lo'],0)}-{pct(B['lift_hi'],0)}).", "Bayesian A/B:")
 bullet(d, f" Median delivery is {S['median_by_region']['Southeast']:.1f} days in the Southeast but {S['median_by_region']['North']:.1f} in the North "
@@ -78,7 +78,7 @@ table(d, [["Lever", "Action", "Owner"],
           ["3. Local fulfilment", "Push same-state seller matching in search ranking for North/Northeast buyers", "Marketplace"],
           ["4. Monitor", "Power BI dashboard (Late Rate %, Bad Review %, What-if) reviewed weekly; RLS by region manager", "BI"]])
 para(d, "")
-para(d, f"A 40% cut in late orders avoids ~{imp['avoided_late_orders']:,.0f} late orders and ~{imp['avoided_bad_reviews']:,.0f} bad reviews per year "
+para(d, f"A 40% cut in late orders avoids ~{imp['avoided_late_orders']:,.0f} late orders and ~{imp['avoided_bad_reviews']:,.0f} bad reviews per year (95% CI {imp['avoided_bad_reviews_lo']:,.0f}-{imp['avoided_bad_reviews_hi']:,.0f}) "
         f"and lifts the average rating by ~{imp['avg_rating_gain']:.2f} stars. ", "Impact: ")
 para(d, f"the direct repeat-purchase revenue effect is small (~R${imp['retained_revenue_R']:,.0f}/yr) because only ~3% of Olist customers ever buy twice; "
         "the value is reputational (ratings drive marketplace ranking and conversion), so we recommend measuring the programme on Bad Review % and seller rating, not revenue.", "Honest caveat: ")
@@ -88,7 +88,7 @@ d.save(f"{OUT}/1_Decision_Memo_Irtaza_Ahmed.docx")
 # ------------------------------------------------------------------ 2-page technical appendix
 d = doc_base("Technical Appendix: methods, assumptions and a hand-derived estimator", sub)
 h(d, "A1. Pipeline and data quality")
-para(d, "Bronze: the 9 raw Olist CSVs landed unchanged. Silver: types fixed, 'lenght' typos corrected, categories translated, reviews de-duplicated to one per order, "
+para(d, "Bronze: the 9 raw Olist CSVs landed unchanged in the Fabric Lakehouse; the Data pipeline pl_ingest_bronze runs a notebook that writes them to 9 Delta tables with audit columns. Silver: types fixed, 'lenght' typos corrected, categories translated, reviews de-duplicated to one per order, "
         "geolocation reduced to the median per zip and clipped to Brazil's bounding box, delivery features derived (delivery_days, delay_days, is_late). "
         "22 Great Expectations checks (uniqueness, nulls, ranges, referential integrity) all pass. Gold: star schema with int32 surrogate keys - "
         "fact_orders, fact_order_items, dim_customer, dim_seller, dim_product, dim_date; seller-customer haversine distance on items.")
@@ -104,7 +104,9 @@ para(d, f"Treatment = late delivery. Propensity e(x) from a logistic model on di
         f"1:1 nearest-neighbour matching without replacement, caliper 0.2 SD of logit(e). All covariates balanced (max |SMD| {K['max_smd_after']:.3f} < 0.1). "
         f"ATT on review {K['att_review']:.2f} (bootstrap CI {K['att_review_ci'][0]:.2f} to {K['att_review_ci'][1]:.2f}); naive difference {K['naive_review']:.2f}, "
         f"so confounding is small. AIPW (doubly robust, Ridge outcome models) gives {K['aipw_review']:.2f} and +{K['aipw_bad']*100:.1f} pp bad reviews. "
-        "Assumption: no unmeasured confounding (e.g. product quality); a sensitivity check is listed as future work.")
+        f"Sensitivity (E-value, VanderWeele & Ding 2017): matched risk ratio of a 1-2 star review = {K['rr_bad']:.1f}, E-value {K['evalue_bad']:.1f} "
+        f"(CI bound {K['evalue_bad_ci']:.1f}); for stars E-value {K['evalue_review']:.1f}. An unmeasured confounder (e.g. product quality) would need RR > {K['evalue_bad_ci']:.0f} "
+        f"with both lateness and bad reviews; the strongest measured confounders reach only {K['rr_region_bench']:.2f} (North/Northeast) and {K['rr_dist_bench']:.2f} (far distance). The conclusion is robust.")
 h(d, "A5. Hand derivation: Beta-Binomial posterior for the bad-review rate")
 para(d, "Let theta be the probability that an order gets a 1-2 star review. For n orders with k bad reviews the likelihood is Binomial:")
 para(d, "    p(k | theta) = C(n,k) theta^k (1 - theta)^(n-k)")
@@ -117,13 +119,15 @@ para(d, f"Check on our data (same-state, A): n = {B['nA']:,}, theta_hat = {B['ra
         "P(theta_B > theta_A) and the lift CI are obtained by Monte Carlo: 200,000 draws from each posterior.")
 h(d, "A6. Power BI model optimization")
 table(d, [["Metric", "Before (naive draft)", "After (star schema)"],
-          ["VertiPaq size", f"{O['size_mb']['before']:.0f} MB", f"{O['size_mb']['after']:.0f} MB (-{(1-O['size_mb']['after']/O['size_mb']['before'])*100:.0f}%)"],
+          ["VertiPaq size (DAX Studio)", f"{O['size_mb']['before']:.1f} MB", f"{O['size_mb']['after']:.1f} MB (-{(1-O['size_mb']['after']/O['size_mb']['before'])*100:.0f}%)"],
           ["Seller league query (cold)", f"{O['query_ms']['before']['Q3 Seller league']:.0f} ms", f"{O['query_ms']['after']['Q3 Seller league']:.0f} ms"],
           ["Category late/bad query", "error (M:M breaks RELATED)", f"{O['query_ms']['after']['Q4 Category late/bad']:.0f} ms"],
-          ["Best-practice violations", f"{O['bpa_total']['before']} ({O['bpa_rules_failed']['before']} rules)", f"{O['bpa_total']['after']}"],
+          ["Official BPA violations (Tabular Editor 2)", f"{O['bpa_total']['before']} ({O['bpa_rules_failed']['before']} rules)", f"{O['bpa_total']['after']}"],
           ["Bi-directional relationships", str(O['bidirectional']['before']), "0"]])
 para(d, "Fixes: integer surrogate keys, dropped free-text and 1M-row geolocation, auto date/time off + dim_date, single-direction 1:* relationships, "
-        "DIVIDE, hidden keys, display folders, descriptions, RLS (5 static region roles + dynamic USERPRINCIPALNAME role).", size=9)
+        "DIVIDE, hidden keys, display folders, descriptions, decimal not float, labels pushed upstream to Gold, RLS (5 static region roles + dynamic USERPRINCIPALNAME role). "
+        "Tools: Tabular Editor 2 CLI with Microsoft's BPARules.json (justified exceptions annotated on the object), DAX Studio VertiPaq Analyzer, Power BI Performance Analyzer. "
+        "VertiPaq showed customer_unique_id (GUID text) was ~15% of the model; replacing it with an integer key took the model from 28.8 to 24.6 MB.", size=9)
 d.save(f"{OUT}/2_Technical_Appendix_Irtaza_Ahmed.docx")
 
 # ------------------------------------------------------------------ 14-slide deck
@@ -180,7 +184,7 @@ slide(4, "Data landscape and key data-quality findings", [
     "Fixed in Silver: one review per order, translated categories, median point per zip, Brazil bounding box.",
     "22 Great Expectations checks - all pass."])
 slide(5, "Architecture: Bronze / Silver / Gold", [
-    "Bronze: 9 raw CSVs uploaded to Fabric Lakehouse olist_lakehouse/Files/bronze (workspace Olist-IDS-IrtazaAhmed, Fabric capacity); orders also loaded as a Delta table.",
+    "Bronze: 9 raw CSVs in Fabric Lakehouse olist_lakehouse/Files/bronze; Data pipeline pl_ingest_bronze runs notebook nb_bronze_to_delta -> 9 Delta tables bronze_* with audit columns.",
     "Silver: cleaned, typed, delivery features, GE-validated.",
     "Gold: star schema in parquet / Delta.",
     "Serve: Power BI semantic model; Analyse: notebooks 03-04.",
@@ -205,29 +209,67 @@ slide(9, "Dashboard walkthrough", [
     "Page 3 Diagnostics: causal what-if (cut late deliveries by X%), distance and seller diagnostics.",
     "Live demo in Power BI Desktop."], "pbi_page1.png")
 slide(10, "Optimization results: before vs after", [
-    f"Model size {O['size_mb']['before']:.0f} MB -> {O['size_mb']['after']:.0f} MB (-{(1-O['size_mb']['after']/O['size_mb']['before'])*100:.0f}%).",
+    f"Model size {O['size_mb']['before']:.0f} MB -> {O['size_mb']['after']:.1f} MB (-{(1-O['size_mb']['after']/O['size_mb']['before'])*100:.0f}%, DAX Studio VertiPaq).",
     f"Seller query {O['query_ms']['before']['Q3 Seller league']:.0f} ms -> {O['query_ms']['after']['Q3 Seller league']:.0f} ms (cold cache).",
-    f"Best-practice violations {O['bpa_total']['before']} -> {O['bpa_total']['after']} (bi-directional, M:M, text keys, auto date/time, unhidden keys...).",
+    f"Official BPA (Tabular Editor 2): {O['bpa_total']['before']} violations / {O['bpa_rules_failed']['before']} rules -> {O['bpa_total']['after']}.",
     "The naive draft even showed the wrong late rate (8.1% vs 6.8%)."], "10_optimization_before_after.png")
 slide(11, "Track 4 deep-dive: Bayesian, survival, causal", [
     f"Bayesian A/B: cross-state bad-review rate {pct(B['rate_B'])} vs same-state {pct(B['rate_A'])}; P(worse) = {B['p_B_worse']:.2f}, lift {pct(B['lift_mean'],0)}.",
     f"Survival: median delivery Southeast {S['median_by_region']['Southeast']:.1f} d vs North {S['median_by_region']['North']:.1f} d; Cox C-index {S['c_index']:.2f}, same-state HR {S['hr']['same_state']:.2f}.",
     f"Causal: {K['matched']:,} matched pairs, max SMD {K['max_smd_after']:.3f}; ATT {K['att_review']:.2f} stars; AIPW {K['aipw_review']:.2f}.",
+    f"Robust: E-value {K['evalue_bad']:.1f} - a hidden confounder must be far stronger than region (RR {K['rr_region_bench']:.1f}).",
     "Beta-Binomial posterior derived by hand in the appendix."], "08_psm_balance.png")
 slide(12, "Recommendations and quantified impact", [
     f"1. SLA for the worst {C['worst_sellers']} sellers.",
     "2. Distance-aware promise dates for N/NE and cross-state.",
     "3. Same-state seller matching in search.",
-    f"40% late cut: ~{imp['avoided_late_orders']:,.0f} fewer late orders, ~{imp['avoided_bad_reviews']:,.0f} fewer bad reviews, +{imp['avg_rating_gain']:.2f} stars / year."], "09_impact_whatif.png")
+    f"40% late cut: ~{imp['avoided_late_orders']:,.0f} fewer late orders, ~{imp['avoided_bad_reviews']:,.0f} fewer bad reviews (95% CI {imp['avoided_bad_reviews_lo']:,.0f}-{imp['avoided_bad_reviews_hi']:,.0f}), +{imp['avg_rating_gain']:.2f} stars / year."], "09_impact_whatif.png")
 slide(13, "Risks, limitations and next steps", [
-    "Unmeasured confounding (product quality, seller behaviour) could bias the ATT -> run a sensitivity analysis (Rosenbaum bounds / E-value).",
+    f"Unmeasured confounding (product quality, seller behaviour): checked with an E-value of {K['evalue_bad']:.1f} - robust, but the exact size could still shift.",
+    "Impact CIs cover only the causal-effect uncertainty, not whether the 40% cut is achievable.",
     "Repeat purchase is rare (~3%), so revenue impact is small - the value is reputation and ranking.",
     "Data ends in 2018; promise-date logic may have changed since.",
     "Next: 8-week Northeast pilot with a matched control region (difference-in-differences), then roll out."])
 slide(14, "Appendix: AI use and reproducibility", [
     "AI (Claude) helped with code scaffolding, debugging and wording; every number comes from my own notebooks and model and was checked by me - see AI_use_log.md.",
     "Reproduce: pip install -r requirements.txt  ->  python run_pipeline.py  (Bronze -> Silver -> Gold -> notebooks -> figures).",
-    "Optimization metrics were measured on my own Power BI model (DMV/VertiPaq queries, cold-cache timings, BPA rules).",
+    "Optimization metrics were measured on my own Power BI model: DAX Studio VertiPaq Analyzer, Tabular Editor 2 BPA, Performance Analyzer, cold-cache DMV timings.",
     "GitHub (private): Irtaza-Ghafoor/olist-ids-analytics - notebooks/, pipeline/, PowerBI/ (PBIP), reports/, deliverables/, docs/Fabric_setup.md."])
+
+# ------------------------------------------------------------------ speaker notes (~12-minute script, ~50 s per slide)
+NOTES = [
+ "(30 s) Good morning. My question is simple: does a late delivery actually CAUSE worse reviews at Olist, and what is fixing it worth? "
+ "I built the full pipeline - Fabric Lakehouse, medallion layers, a star schema, Power BI - and Track 4 statistics to answer it.",
+ f"(60 s) The answer first. Yes. A late order loses about {abs(K['att_review']):.1f} stars and is {K['att_bad']*100:.0f} points more likely to get a 1-2 star review. "
+ f"That is a causal estimate from propensity matching, confirmed by AIPW and robust to hidden confounding (E-value {K['evalue_bad']:.0f}). "
+ f"Cutting late orders by 40% avoids about {imp['avoided_bad_reviews']:,.0f} bad reviews a year. My ask: approve a seller SLA pilot in the Northeast.",
+ f"(45 s) Context: Olist connects small sellers to buyers across Brazil - {C['orders']:,} orders, R${C['gmv']/1e6:.1f}M GMV. "
+ "On-time is above 90%, but the late-rate spikes after every peak, Black Friday 2017 and Feb-Mar 2018, while GMV keeps growing.",
+ "(50 s) The data is 9 CSVs, about 1.5 million rows. It was not clean: 814 duplicate review IDs, column typos, a million geolocation rows with points outside Brazil, "
+ "orders delivered before they shipped. I fixed these in Silver and locked them with 22 Great Expectations checks - all pass, and they re-run on every data drop.",
+ "(50 s) Architecture. Bronze is the raw CSVs in the Fabric Lakehouse, with orders also as a Delta table. Silver is cleaned and validated. "
+ "Gold is the star schema. One command, run_pipeline.py, rebuilds everything when the late data drop arrives - including a schema-drift check and de-duplication.",
+ "(45 s) The semantic model: two facts at two grains, four dimensions, integer surrogate keys, single-direction one-to-many relationships. "
+ "40+ measures in display folders, a Region > State > City hierarchy, and row-level security: five static region roles plus one dynamic role driven by the user's e-mail.",
+ f"(50 s) First insight. On-time orders average {C['review_ontime']:.2f} stars, late ones {C['review_late']:.2f}. Bad reviews jump from {pct(C['bad_ontime'],0)} to {pct(C['bad_late'],0)}. "
+ "Look at the shape: arriving early barely helps, but one day late hurts a lot. Customers punish a broken promise, not slowness.",
+ f"(50 s) Is it real? With 96 thousand orders everything is significant, so I report effect sizes and correct for multiple tests with Holm. "
+ f"Lateness to reviews is the only large effect: rank-biserial {T['holm'][0]['Effect']:.2f}, Cohen's d {C['cohen_d']:.2f}. Distance and seller effects are real but small.",
+ "(60 s) Live demo. Page 1 is the executive view: KPIs, trend and regions. Page 2 drills Region to State to City and ranks sellers. "
+ "Page 3 is diagnostics with the what-if slider - drag it and the avoided bad reviews update from the causal estimate. I'll also show View As Northeast to prove RLS.",
+ f"(50 s) Optimization, measured with professional tools. DAX Studio VertiPaq: {O['size_mb']['before']:.0f} MB down to {O['size_mb']['after']:.1f} MB. "
+ f"Tabular Editor's official Best Practice Analyzer: {O['bpa_total']['before']} violations down to zero. The seller query went from 538 ms to under 40. "
+ "And importantly, the naive model showed the WRONG late rate - 8.1% instead of 6.8% - so optimization was also about correctness.",
+ f"(70 s) Track 4 deep dive. Bayesian A/B: cross-state orders are worse with probability {B['p_B_worse']:.2f}. Survival: the North waits much longer, and same-state shipping is faster. "
+ f"Causal: {K['matched']:,} matched pairs, all covariates balanced, ATT {K['att_review']:.2f} stars, AIPW agrees. "
+ f"The E-value of {K['evalue_bad']:.0f} means a hidden confounder would need a risk ratio of {K['evalue_bad']:.0f} with both lateness and bad reviews - our strongest measured confounder is {K['rr_region_bench']:.1f}.",
+ f"(50 s) Three levers: an SLA for the {C['worst_sellers']} worst sellers, who create {pct(C['worst_sellers_share'],0)} of late items; distance-aware promise dates; "
+ f"and same-state seller matching. A 40% cut avoids about {imp['avoided_bad_reviews']:,.0f} bad reviews a year, with a 95% interval of {imp['avoided_bad_reviews_lo']:,.0f} to {imp['avoided_bad_reviews_hi']:,.0f}.",
+ "(45 s) Honest limits. Revenue impact is small because only 3% of customers buy twice - the value is rating and ranking. The interval covers effect uncertainty, not execution risk. "
+ "Data ends in 2018. So the next step is an 8-week pilot with a matched control region, read with difference-in-differences.",
+ "(30 s) Finally, AI use. Claude helped with code and wording; every number comes from my own notebooks and model, and the AI log lists where it was wrong and how I caught it. "
+ "Everything is reproducible from the GitHub repo with one command. Thank you - happy to take questions.",
+]
+for sl, n in zip(prs.slides, NOTES): sl.notes_slide.notes_text_frame.text = n
 prs.save(f"{OUT}/3_Executive_Deck_Irtaza_Ahmed.pptx")
 print("done", os.listdir(OUT))
