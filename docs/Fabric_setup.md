@@ -13,7 +13,7 @@
   - The activity runs the notebook `nb_bronze_to_delta`, whose source is `fabric/nb_bronze_to_delta.py`.
   - The notebook reads every CSV in `Files/bronze` and writes it to a Delta table `bronze_<name>`, with audit columns `_ingested_at` and `_source_file`.
   - Result: 9 Delta tables, with row counts matching the CSVs (orders 99,441; order_items 112,650; reviews 99,224; geolocation 1,000,163 ...).
-  - Evidence: `reports/figures/fabric_04_notebook_bronze_delta.jpg` (notebook output) and `fabric_05_pipeline_run_succeeded.jpg` (pipeline run).
+  - Evidence: `reports/figures/fabric_04_notebook_bronze_delta.jpg` (notebook output) and `fabric_05_pipeline_run_succeeded.jpg` (pipeline run Succeeded, 9 min 49 s, 4 Dec 2026).
   - Re-running the pipeline after the late data drop reloads Bronze idempotently, because it overwrites with the schema.
 - **Silver and Gold:** these run in the project notebooks against the identical local mirror (`data/bronze|silver|gold`). Step 5 below shows how to run the same notebooks inside Fabric.
 
