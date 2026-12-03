@@ -1,0 +1,23 @@
+table,expectation,column,success,unexpected
+orders,expect_column_values_to_be_unique,order_id,True,0
+orders,expect_column_values_to_not_be_null,customer_id,True,0
+orders,expect_column_values_to_be_in_set,order_status,True,0
+orders,expect_column_values_to_not_be_null,order_purchase_timestamp,True,0
+orders,expect_column_values_to_be_between,delivery_days,True,0
+customers,expect_column_values_to_be_unique,customer_id,True,0
+customers,expect_column_values_to_not_be_null,customer_region,True,0
+customers,expect_column_value_lengths_to_equal,customer_state,True,0
+sellers,expect_column_values_to_be_unique,seller_id,True,0
+sellers,expect_column_values_to_not_be_null,seller_region,True,0
+products,expect_column_values_to_be_unique,product_id,True,0
+products,expect_column_values_to_not_be_null,product_category_name_english,True,0
+products,expect_column_values_to_be_between,product_weight_g,True,0
+order_items,expect_compound_columns_to_be_unique,"['order_id', 'order_item_id']",True,0
+order_items,expect_column_values_to_be_between,price,True,0
+order_items,expect_column_values_to_be_between,freight_value,True,0
+order_items,expect_column_values_to_be_in_set,seller_id,True,0
+order_items,expect_column_values_to_be_in_set,product_id,True,0
+reviews,expect_column_values_to_be_unique,order_id,True,0
+reviews,expect_column_values_to_be_between,review_score,True,0
+payments,expect_column_values_to_be_in_set,payment_type,True,0
+payments,expect_column_values_to_be_between,payment_value,True,0

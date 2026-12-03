@@ -1,0 +1,79 @@
+﻿[
+    {
+        "port":  "59617",
+        "model":  "after",
+        "size_mb":  0,
+        "tables":  0,
+        "visible_tables":  0,
+        "columns":  0,
+        "measures":  0,
+        "relationships":  0,
+        "bidirectional":  0,
+        "many_to_many":  0,
+        "table_mb":  {
+
+                     },
+        "query_ms":  {
+                         "Q1 KPI cards":  -1,
+                         "Q2 Region x month":  -1,
+                         "Q3 Seller league":  -1,
+                         "Q4 Category late/bad":  -1
+                     }
+    },
+    {
+        "port":  "50963",
+        "model":  "after",
+        "size_mb":  43.24,
+        "tables":  9,
+        "visible_tables":  8,
+        "columns":  56,
+        "measures":  44,
+        "relationships":  6,
+        "bidirectional":  0,
+        "many_to_many":  0,
+        "table_mb":  [
+                         {
+                             "table":  "dim_customer",
+                             "mb":  17.4
+                         },
+                         {
+                             "table":  "fact_orders",
+                             "mb":  9.14
+                         },
+                         {
+                             "table":  "fact_order_items",
+                             "mb":  7.19
+                         },
+                         {
+                             "table":  "dim_seller",
+                             "mb":  4.28
+                         },
+                         {
+                             "table":  "security_user_region",
+                             "mb":  2.03
+                         },
+                         {
+                             "table":  "dim_product",
+                             "mb":  2.03
+                         },
+                         {
+                             "table":  "dim_date",
+                             "mb":  1.15
+                         },
+                         {
+                             "table":  "_Measures",
+                             "mb":  0.02
+                         },
+                         {
+                             "table":  "Late Reduction %",
+                             "mb":  0
+                         }
+                     ],
+        "query_ms":  {
+                         "Q1 KPI cards":  15.9954,
+                         "Q2 Region x month":  28.3667,
+                         "Q3 Seller league":  16.724700000000002,
+                         "Q4 Category late/bad":  16.3264
+                     }
+    }
+]

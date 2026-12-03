@@ -1,0 +1,634 @@
+{
+  "name": "Olist Before",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "_Measures",
+        "columns": [
+          {
+            "name": "x",
+            "dataType": "string",
+            "sourceColumn": "x",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let Src = #table(type table [x = text], {}) in Src"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "GMV",
+            "expression": [
+              "SUM ( order_items[price] )"
+            ],
+            "formatString": "R$ #,0",
+            "displayFolder": "m"
+          },
+          {
+            "name": "Orders",
+            "expression": [
+              "COUNTROWS ( orders )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "m"
+          },
+          {
+            "name": "Late Rate %",
+            "expression": [
+              "DIVIDE (",
+              "    COUNTROWS ( FILTER ( orders, orders[order_delivered_customer_date] > orders[order_estimated_delivery_date] ) ),",
+              "    COUNTROWS ( FILTER ( orders, NOT ISBLANK ( orders[order_delivered_customer_date] ) ) ) )"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "m"
+          },
+          {
+            "name": "Avg Review",
+            "expression": [
+              "AVERAGE ( reviews[review_score] )"
+            ],
+            "formatString": "0.00",
+            "displayFolder": "m"
+          },
+          {
+            "name": "Avg Review Late",
+            "expression": [
+              "AVERAGEX (",
+              "    FILTER ( reviews, RELATED ( orders[order_delivered_customer_date] ) > RELATED ( orders[order_estimated_delivery_date] ) ),",
+              "    reviews[review_score] )"
+            ],
+            "formatString": "0.00",
+            "displayFolder": "m"
+          },
+          {
+            "name": "Customers",
+            "expression": [
+              "DISTINCTCOUNT ( customers[customer_unique_id] )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "m"
+          },
+          {
+            "name": "AOV",
+            "expression": [
+              "SUM ( payments[payment_value] ) / COUNTROWS ( orders )"
+            ],
+            "formatString": "R$ #,0",
+            "displayFolder": "m"
+          }
+        ]
+      },
+      {
+        "name": "orders",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_status",
+            "dataType": "string",
+            "sourceColumn": "order_status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_purchase_timestamp",
+            "dataType": "dateTime",
+            "sourceColumn": "order_purchase_timestamp",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_approved_at",
+            "dataType": "dateTime",
+            "sourceColumn": "order_approved_at",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_delivered_carrier_date",
+            "dataType": "dateTime",
+            "sourceColumn": "order_delivered_carrier_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_delivered_customer_date",
+            "dataType": "dateTime",
+            "sourceColumn": "order_delivered_customer_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_estimated_delivery_date",
+            "dataType": "dateTime",
+            "sourceColumn": "order_estimated_delivery_date",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "orders",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Src = Csv.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/bronze/olist_orders_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Hdr = Table.PromoteHeaders(Src, [PromoteAllScalars=true]),",
+                "    Result = Table.TransformColumnTypes(Hdr, {{\"order_id\", type text}, {\"customer_id\", type text}, {\"order_status\", type text}, {\"order_purchase_timestamp\", type datetime}, {\"order_approved_at\", type datetime}, {\"order_delivered_carrier_date\", type datetime}, {\"order_delivered_customer_date\", type datetime}, {\"order_estimated_delivery_date\", type datetime}}, \"en-US\")",
+                "in",
+                "    Result"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "order_items",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_item_id",
+            "dataType": "int64",
+            "sourceColumn": "order_item_id",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "seller_id",
+            "dataType": "string",
+            "sourceColumn": "seller_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "shipping_limit_date",
+            "dataType": "dateTime",
+            "sourceColumn": "shipping_limit_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "price",
+            "dataType": "double",
+            "sourceColumn": "price",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "freight_value",
+            "dataType": "double",
+            "sourceColumn": "freight_value",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "order_items",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Src = Csv.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/bronze/olist_order_items_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Hdr = Table.PromoteHeaders(Src, [PromoteAllScalars=true]),",
+                "    Result = Table.TransformColumnTypes(Hdr, {{\"order_id\", type text}, {\"order_item_id\", Int64.Type}, {\"product_id\", type text}, {\"seller_id\", type text}, {\"shipping_limit_date\", type datetime}, {\"price\", type number}, {\"freight_value\", type number}}, \"en-US\")",
+                "in",
+                "    Result"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "customers",
+        "columns": [
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_unique_id",
+            "dataType": "string",
+            "sourceColumn": "customer_unique_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_zip_code_prefix",
+            "dataType": "string",
+            "sourceColumn": "customer_zip_code_prefix",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_city",
+            "dataType": "string",
+            "sourceColumn": "customer_city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_state",
+            "dataType": "string",
+            "sourceColumn": "customer_state",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "customers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Src = Csv.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/bronze/olist_customers_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Hdr = Table.PromoteHeaders(Src, [PromoteAllScalars=true]),",
+                "    Result = Table.TransformColumnTypes(Hdr, {{\"customer_id\", type text}, {\"customer_unique_id\", type text}, {\"customer_zip_code_prefix\", type text}, {\"customer_city\", type text}, {\"customer_state\", type text}}, \"en-US\")",
+                "in",
+                "    Result"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "sellers",
+        "columns": [
+          {
+            "name": "seller_id",
+            "dataType": "string",
+            "sourceColumn": "seller_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "seller_zip_code_prefix",
+            "dataType": "string",
+            "sourceColumn": "seller_zip_code_prefix",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "seller_city",
+            "dataType": "string",
+            "sourceColumn": "seller_city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "seller_state",
+            "dataType": "string",
+            "sourceColumn": "seller_state",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "sellers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Src = Csv.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/bronze/olist_sellers_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Hdr = Table.PromoteHeaders(Src, [PromoteAllScalars=true]),",
+                "    Result = Table.TransformColumnTypes(Hdr, {{\"seller_id\", type text}, {\"seller_zip_code_prefix\", type text}, {\"seller_city\", type text}, {\"seller_state\", type text}}, \"en-US\")",
+                "in",
+                "    Result"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "products",
+        "columns": [
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_category_name",
+            "dataType": "string",
+            "sourceColumn": "product_category_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_name_lenght",
+            "dataType": "double",
+            "sourceColumn": "product_name_lenght",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "product_description_lenght",
+            "dataType": "double",
+            "sourceColumn": "product_description_lenght",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "product_photos_qty",
+            "dataType": "double",
+            "sourceColumn": "product_photos_qty",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "product_weight_g",
+            "dataType": "double",
+            "sourceColumn": "product_weight_g",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "product_length_cm",
+            "dataType": "double",
+            "sourceColumn": "product_length_cm",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "product_height_cm",
+            "dataType": "double",
+            "sourceColumn": "product_height_cm",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "product_width_cm",
+            "dataType": "double",
+            "sourceColumn": "product_width_cm",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "products",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Src = Csv.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/bronze/olist_products_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Hdr = Table.PromoteHeaders(Src, [PromoteAllScalars=true]),",
+                "    Result = Table.TransformColumnTypes(Hdr, {{\"product_id\", type text}, {\"product_category_name\", type text}, {\"product_name_lenght\", type number}, {\"product_description_lenght\", type number}, {\"product_photos_qty\", type number}, {\"product_weight_g\", type number}, {\"product_length_cm\", type number}, {\"product_height_cm\", type number}, {\"product_width_cm\", type number}}, \"en-US\")",
+                "in",
+                "    Result"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "payments",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_sequential",
+            "dataType": "int64",
+            "sourceColumn": "payment_sequential",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "payment_type",
+            "dataType": "string",
+            "sourceColumn": "payment_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_installments",
+            "dataType": "int64",
+            "sourceColumn": "payment_installments",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "payment_value",
+            "dataType": "double",
+            "sourceColumn": "payment_value",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "payments",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Src = Csv.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/bronze/olist_order_payments_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Hdr = Table.PromoteHeaders(Src, [PromoteAllScalars=true]),",
+                "    Result = Table.TransformColumnTypes(Hdr, {{\"order_id\", type text}, {\"payment_sequential\", Int64.Type}, {\"payment_type\", type text}, {\"payment_installments\", Int64.Type}, {\"payment_value\", type number}}, \"en-US\")",
+                "in",
+                "    Result"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "reviews",
+        "columns": [
+          {
+            "name": "review_id",
+            "dataType": "string",
+            "sourceColumn": "review_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "review_score",
+            "dataType": "int64",
+            "sourceColumn": "review_score",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "review_comment_title",
+            "dataType": "string",
+            "sourceColumn": "review_comment_title",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "review_comment_message",
+            "dataType": "string",
+            "sourceColumn": "review_comment_message",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "review_creation_date",
+            "dataType": "dateTime",
+            "sourceColumn": "review_creation_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "review_answer_timestamp",
+            "dataType": "dateTime",
+            "sourceColumn": "review_answer_timestamp",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "reviews",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Src = Csv.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/bronze/olist_order_reviews_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Hdr = Table.PromoteHeaders(Src, [PromoteAllScalars=true]),",
+                "    Result = Table.TransformColumnTypes(Hdr, {{\"review_id\", type text}, {\"order_id\", type text}, {\"review_score\", Int64.Type}, {\"review_comment_title\", type text}, {\"review_comment_message\", type text}, {\"review_creation_date\", type datetime}, {\"review_answer_timestamp\", type datetime}}, \"en-US\")",
+                "in",
+                "    Result"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "geolocation",
+        "columns": [
+          {
+            "name": "geolocation_zip_code_prefix",
+            "dataType": "string",
+            "sourceColumn": "geolocation_zip_code_prefix",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "geolocation_lat",
+            "dataType": "double",
+            "sourceColumn": "geolocation_lat",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "geolocation_lng",
+            "dataType": "double",
+            "sourceColumn": "geolocation_lng",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "geolocation_city",
+            "dataType": "string",
+            "sourceColumn": "geolocation_city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "geolocation_state",
+            "dataType": "string",
+            "sourceColumn": "geolocation_state",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "geolocation",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Src = Csv.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/bronze/olist_geolocation_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Hdr = Table.PromoteHeaders(Src, [PromoteAllScalars=true]),",
+                "    Result = Table.TransformColumnTypes(Hdr, {{\"geolocation_zip_code_prefix\", type text}, {\"geolocation_lat\", type number}, {\"geolocation_lng\", type number}, {\"geolocation_city\", type text}, {\"geolocation_state\", type text}}, \"en-US\")",
+                "in",
+                "    Result"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "r0",
+        "fromTable": "order_items",
+        "fromColumn": "order_id",
+        "toTable": "orders",
+        "toColumn": "order_id",
+        "crossFilteringBehavior": "bothDirections"
+      },
+      {
+        "name": "r1",
+        "fromTable": "orders",
+        "fromColumn": "customer_id",
+        "toTable": "customers",
+        "toColumn": "customer_id"
+      },
+      {
+        "name": "r2",
+        "fromTable": "order_items",
+        "fromColumn": "seller_id",
+        "toTable": "sellers",
+        "toColumn": "seller_id",
+        "crossFilteringBehavior": "bothDirections"
+      },
+      {
+        "name": "r3",
+        "fromTable": "order_items",
+        "fromColumn": "product_id",
+        "toTable": "products",
+        "toColumn": "product_id",
+        "crossFilteringBehavior": "bothDirections"
+      },
+      {
+        "name": "r4",
+        "fromTable": "payments",
+        "fromColumn": "order_id",
+        "toTable": "orders",
+        "toColumn": "order_id",
+        "crossFilteringBehavior": "bothDirections"
+      },
+      {
+        "name": "r5",
+        "fromTable": "reviews",
+        "fromColumn": "order_id",
+        "toTable": "orders",
+        "toColumn": "order_id",
+        "crossFilteringBehavior": "bothDirections",
+        "fromCardinality": "many",
+        "toCardinality": "many"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      }
+    ]
+  }
+}

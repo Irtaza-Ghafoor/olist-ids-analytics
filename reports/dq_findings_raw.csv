@@ -1,0 +1,14 @@
+table,issue,rows_affected
+orders,Delivered orders with no delivery date,8
+orders,Delivered to customer before handed to carrier,23
+orders,Approved before purchase,0
+reviews,Duplicate review_id,814
+reviews,Orders with more than one review,551
+reviews,Reviews with no comment text,58247
+products,Products with no category,610
+products,Misspelled columns ('lenght'),2
+products,Categories missing an English translation,13
+geolocation,Duplicate rows (many points per zip),261831
+geolocation,Points outside Brazil's bounding box,42
+payments,Payments with value 0,9
+order_items,Items with price <= 0,0

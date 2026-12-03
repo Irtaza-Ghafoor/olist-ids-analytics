@@ -1,0 +1,36 @@
+{
+  "size_mb": {
+    "after": 43.24,
+    "before": 207.18
+  },
+  "query_ms": {
+    "after": {
+      "Q1 KPI cards": 23.5808,
+      "Q2 Region x month": 37.6454,
+      "Q3 Seller league": 23.3138,
+      "Q4 Category late/bad": 23.3044
+    },
+    "before": {
+      "Q1 KPI cards": 13.411900000000001,
+      "Q2 Region x month": 32.536500000000004,
+      "Q3 Seller league": 538.4223000000001,
+      "Q4 Category late/bad": -1
+    }
+  },
+  "bpa_total": {
+    "before": 65,
+    "after": 0
+  },
+  "bpa_rules_failed": {
+    "before": 13,
+    "after": 0
+  },
+  "bidirectional": {
+    "after": 0,
+    "before": 5
+  },
+  "many_to_many": {
+    "after": 0,
+    "before": null
+  }
+}

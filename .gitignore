@@ -1,0 +1,8 @@
+data/bronze/
+*.bak
+__pycache__/
+.ipynb_checkpoints/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+archive.zip
+Irtaza_Ahmed_*.zip

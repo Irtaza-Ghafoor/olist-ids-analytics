@@ -1,0 +1,29 @@
+rule,model,violations,examples
+[Perf] Avoid bi-directional relationships,before,5,r0; r2; r3; r4
+[Perf] Avoid many-to-many relationships,before,1,r5
+[Perf] Disable auto date/time,before,1,1
+[Perf] Relationship keys should be integer,before,6,order_items[order_id]; orders[customer_id]; order_items[seller_id]; order_items[product_id]
+"[Perf] Remove unused high-cardinality text (free-text/comments, geolocation)",before,4,reviews[review_comment_title]; reviews[review_comment_message]; geolocation[geolocation_lat]; geolocation[geolocation_lng]
+[Perf] Avoid FILTER(table) inside measures,before,2,Late Rate %; Avg Review Late
+[DAX] Use DIVIDE instead of /,before,1,AOV
+[Format] Hide foreign/surrogate key columns,before,13,orders[order_id]; orders[customer_id]; order_items[order_id]; order_items[order_item_id]
+[Format] Numeric columns should not summarize by default,before,16,order_items[order_item_id]; order_items[price]; order_items[freight_value]; products[product_name_lenght]
+[Format] Measures need a format string,before,0,
+[Format] Measures need a description,before,7,GMV; Orders; Late Rate %; Avg Review
+[Format] Organise measures in display folders,before,7,GMV; Orders; Late Rate %; Avg Review
+[Model] Date table marked / dedicated date dimension,before,1,no date table
+[Security] Row-level security defined,before,1,no roles
+[Perf] Avoid bi-directional relationships,after,0,
+[Perf] Avoid many-to-many relationships,after,0,
+[Perf] Disable auto date/time,after,0,
+[Perf] Relationship keys should be integer,after,0,
+"[Perf] Remove unused high-cardinality text (free-text/comments, geolocation)",after,0,
+[Perf] Avoid FILTER(table) inside measures,after,0,
+[DAX] Use DIVIDE instead of /,after,0,
+[Format] Hide foreign/surrogate key columns,after,0,
+[Format] Numeric columns should not summarize by default,after,0,
+[Format] Measures need a format string,after,0,
+[Format] Measures need a description,after,0,
+[Format] Organise measures in display folders,after,0,
+[Model] Date table marked / dedicated date dimension,after,0,
+[Security] Row-level security defined,after,0,

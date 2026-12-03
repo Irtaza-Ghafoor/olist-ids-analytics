@@ -1,0 +1,133 @@
+{
+  "holm": [
+    {
+      "Hypothesis": "H1 Late orders get lower reviews",
+      "p_holm": 0.0,
+      "Effect measure": "rank-biserial r",
+      "Effect": 0.6388582049823145,
+      "Magnitude": "large"
+    },
+    {
+      "Hypothesis": "H2 Delivery time differs by region",
+      "p_holm": 0.0,
+      "Effect measure": "epsilon\u00b2",
+      "Effect": 0.15417480984954393,
+      "Magnitude": "small"
+    },
+    {
+      "Hypothesis": "H3 Cross-state orders are late more often",
+      "p_holm": 1.7698020336098546e-92,
+      "Effect measure": "Cohen's h",
+      "Effect": 0.14424422120773256,
+      "Magnitude": "small"
+    },
+    {
+      "Hypothesis": "H4 Higher freight share \u2192 lower review",
+      "p_holm": 8.828522938058737e-22,
+      "Effect measure": "rho",
+      "Effect": -0.03128262881308486,
+      "Magnitude": "negligible"
+    },
+    {
+      "Hypothesis": "H5 Longer promises \u2192 fewer late orders",
+      "p_holm": 9.66147764081673e-13,
+      "Effect measure": "rho",
+      "Effect": -0.023106664679307918,
+      "Magnitude": "negligible"
+    }
+  ],
+  "bayes": {
+    "rate_A": 0.104720406681191,
+    "rate_B": 0.141346643242977,
+    "p_B_worse": 1.0,
+    "lift_mean": 0.3498970781881287,
+    "lift_lo": 0.30127058479071833,
+    "lift_hi": 0.40019752356585847,
+    "nA": 34425,
+    "nB": 60907
+  },
+  "survival": {
+    "median_days": 10.3,
+    "median_by_region": {
+      "Center-West": 13.38,
+      "North": 20.28,
+      "Northeast": 17.6,
+      "South": 12.16,
+      "Southeast": 8.81
+    },
+    "logrank_chi2": 8052.302354047829,
+    "c_index": 0.6967842372544533,
+    "hr": {
+      "distance_1000km": 0.7421612728614976,
+      "log_weight": 0.9503517353166109,
+      "log_freight": 0.8871734027097917,
+      "same_state": 1.9408261741410937,
+      "items": 1.1227957043653456,
+      "q4_peak": 0.7321816266371068,
+      "reg_North": 0.9467372676971055,
+      "reg_Northeast": 0.9357710993964594,
+      "reg_South": 1.0253508738624808,
+      "reg_Southeast": 1.0598544029013213
+    }
+  },
+  "causal": {
+    "matched": 6336,
+    "treated": 6336,
+    "max_smd_after": 0.030859147518811168,
+    "att_review": -2.0067866161616164,
+    "att_review_ci": [
+      -2.054135101010101,
+      -1.959280303030303
+    ],
+    "att_bad": 0.532354797979798,
+    "att_bad_ci": [
+      0.5190932765151515,
+      0.545931976010101
+    ],
+    "aipw_review": -2.0049750331743517,
+    "aipw_bad": 0.5308608020438668,
+    "naive_review": -2.0216824805654636,
+    "att_repeat": -0.006170834686586554,
+    "att_repeat_ci": [
+      -0.012016888600194868,
+      -0.00016239038648911984
+    ]
+  },
+  "impact": [
+    {
+      "reduction": 0.1,
+      "avoided_late_orders": 505.9388914530274,
+      "avoided_bad_reviews": 269.33899634959937,
+      "avg_rating_gain": 0.013337599127260524,
+      "retained_repeat_orders": 3.122065260671491,
+      "retained_revenue_R": 502.62211894996346
+    },
+    {
+      "reduction": 0.25,
+      "avoided_late_orders": 1264.8472286325684,
+      "avoided_bad_reviews": 673.3474908739984,
+      "avg_rating_gain": 0.03334399781815131,
+      "retained_repeat_orders": 7.805163151678727,
+      "retained_revenue_R": 1256.5552973749084
+    },
+    {
+      "reduction": 0.4,
+      "avoided_late_orders": 2023.7555658121096,
+      "avoided_bad_reviews": 1077.3559853983975,
+      "avg_rating_gain": 0.053350396509042095,
+      "retained_repeat_orders": 12.488261042685965,
+      "retained_revenue_R": 2010.4884757998539
+    },
+    {
+      "reduction": 0.5,
+      "avoided_late_orders": 2529.694457265137,
+      "avoided_bad_reviews": 1346.6949817479967,
+      "avg_rating_gain": 0.06668799563630262,
+      "retained_repeat_orders": 15.610326303357454,
+      "retained_revenue_R": 2513.1105947498168
+    }
+  ],
+  "orders_2017": 76124.0,
+  "aov": 160.9902666934835,
+  "late_rate": 0.06646246800654555
+}
