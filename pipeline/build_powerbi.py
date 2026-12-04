@@ -45,7 +45,7 @@ def pq(file, keep=None, steps=""):
     sel = f'\n    Kept = Table.SelectColumns(Src, {{{", ".join(json.dumps(k) for k in keep)}}}),' if keep else "\n    Kept = Src,"
     return f'''
 let
-    Src = Parquet.Document(File.Contents("{P}/data/gold/{file}.parquet")),{sel}{steps}
+    Src = Parquet.Document(File.Contents(ProjectFolder & "/data/gold/{file}.parquet")),{sel}{steps}
     Result = {"Final" if steps else "Kept"}
 in
     Result
@@ -55,7 +55,7 @@ in
 def csv(file):
     return f'''
 let
-    Src = Csv.Document(File.Contents("{P}/data/bronze/{file}"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Src = Csv.Document(File.Contents(ProjectFolder & "/data/bronze/{file}"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
     Result = Table.PromoteHeaders(Src, [PromoteAllScalars=true])
 in
     Result
@@ -288,7 +288,11 @@ for i, (ft, fc, tt, tc) in enumerate(rel_list):
 model_obj = {"culture": "en-US", "defaultPowerBIDataSourceVersion": "powerBI_V3", "sourceQueryCulture": "en-US",
              "dataAccessOptions": {"legacyRedirects": True, "returnErrorValuesAsNull": True},
              "tables": tables, "relationships": relationships,
-             "annotations": [{"name": "__PBI_TimeIntelligenceEnabled", "value": "1" if BEFORE else "0"}]}
+             "annotations": [{"name": "__PBI_TimeIntelligenceEnabled", "value": "1" if BEFORE else "0"}],
+             # one parameter holds the project path: after unzipping elsewhere, change it in Transform data -> Manage parameters
+             "expressions": [{"name": "ProjectFolder", "kind": "m",
+                              "expression": [f'"{P}" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]'],
+                              "annotations": [{"name": "PBI_ResultType", "value": "Text"}]}]}
 if not BEFORE:
     model_obj["roles"] = roles
     for t in tables:

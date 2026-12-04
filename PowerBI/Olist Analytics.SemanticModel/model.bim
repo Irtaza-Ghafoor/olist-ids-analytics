@@ -667,7 +667,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Src = Parquet.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/gold/fact_orders.parquet\")),",
+                "    Src = Parquet.Document(File.Contents(ProjectFolder & \"/data/gold/fact_orders.parquet\")),",
                 "    Kept = Table.SelectColumns(Src, {\"customer_key\", \"purchase_date_key\", \"order_status\", \"payment_type\", \"payment_installments\", \"items_count\", \"item_value\", \"freight_value\", \"payment_value\", \"is_delivered\", \"is_late\", \"delivery_days\", \"delay_days\", \"promised_days\", \"review_score\", \"delivery_status\", \"delay_bucket\"}),",
                 "    Result = Kept",
                 "in",
@@ -778,7 +778,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Src = Parquet.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/gold/fact_order_items.parquet\")),",
+                "    Src = Parquet.Document(File.Contents(ProjectFolder & \"/data/gold/fact_order_items.parquet\")),",
                 "    Kept = Table.SelectColumns(Src, {\"customer_key\", \"seller_key\", \"product_key\", \"purchase_date_key\", \"price\", \"freight_value\", \"is_late\", \"review_score\", \"distance_km\", \"distance_band\"}),",
                 "    Result = Kept",
                 "in",
@@ -847,7 +847,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Src = Parquet.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/gold/dim_customer.parquet\")),",
+                "    Src = Parquet.Document(File.Contents(ProjectFolder & \"/data/gold/dim_customer.parquet\")),",
                 "    Kept = Table.SelectColumns(Src, {\"customer_key\", \"customer_unique_key\", \"customer_city\", \"customer_state\", \"customer_region\"}),",
                 "    Result = Kept",
                 "in",
@@ -937,7 +937,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Src = Parquet.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/gold/dim_seller.parquet\")),",
+                "    Src = Parquet.Document(File.Contents(ProjectFolder & \"/data/gold/dim_seller.parquet\")),",
                 "    Kept = Table.SelectColumns(Src, {\"seller_key\", \"seller\", \"seller_city\", \"seller_state\", \"seller_region\"}),",
                 "    Result = Kept",
                 "in",
@@ -998,7 +998,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Src = Parquet.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/gold/dim_product.parquet\")),",
+                "    Src = Parquet.Document(File.Contents(ProjectFolder & \"/data/gold/dim_product.parquet\")),",
                 "    Kept = Table.SelectColumns(Src, {\"product_key\", \"category\", \"product_weight_g\", \"product_photos_qty\"}),",
                 "    Result = Kept",
                 "in",
@@ -1111,7 +1111,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Src = Parquet.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/gold/dim_date.parquet\")),",
+                "    Src = Parquet.Document(File.Contents(ProjectFolder & \"/data/gold/dim_date.parquet\")),",
                 "    Kept = Src,",
                 "    Final = Table.TransformColumnTypes(Kept, {{\"date\", type date}, {\"year\", Int64.Type}, {\"month_no\", Int64.Type},",
                 "                {\"weekday_no\", Int64.Type}, {\"date_key\", Int64.Type}, {\"year_month_key\", Int64.Type}}),",
@@ -1262,6 +1262,21 @@
       {
         "name": "__PBI_TimeIntelligenceEnabled",
         "value": "0"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "ProjectFolder",
+        "kind": "m",
+        "expression": [
+          "\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
       }
     ],
     "roles": [

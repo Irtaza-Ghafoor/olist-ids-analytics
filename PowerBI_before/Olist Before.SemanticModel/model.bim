@@ -156,7 +156,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Src = Csv.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/bronze/olist_orders_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Src = Csv.Document(File.Contents(ProjectFolder & \"/data/bronze/olist_orders_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    Hdr = Table.PromoteHeaders(Src, [PromoteAllScalars=true]),",
                 "    Result = Table.TransformColumnTypes(Hdr, {{\"order_id\", type text}, {\"customer_id\", type text}, {\"order_status\", type text}, {\"order_purchase_timestamp\", type datetime}, {\"order_approved_at\", type datetime}, {\"order_delivered_carrier_date\", type datetime}, {\"order_delivered_customer_date\", type datetime}, {\"order_estimated_delivery_date\", type datetime}}, \"en-US\")",
                 "in",
@@ -220,7 +220,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Src = Csv.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/bronze/olist_order_items_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Src = Csv.Document(File.Contents(ProjectFolder & \"/data/bronze/olist_order_items_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    Hdr = Table.PromoteHeaders(Src, [PromoteAllScalars=true]),",
                 "    Result = Table.TransformColumnTypes(Hdr, {{\"order_id\", type text}, {\"order_item_id\", Int64.Type}, {\"product_id\", type text}, {\"seller_id\", type text}, {\"shipping_limit_date\", type datetime}, {\"price\", type number}, {\"freight_value\", type number}}, \"en-US\")",
                 "in",
@@ -272,7 +272,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Src = Csv.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/bronze/olist_customers_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Src = Csv.Document(File.Contents(ProjectFolder & \"/data/bronze/olist_customers_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    Hdr = Table.PromoteHeaders(Src, [PromoteAllScalars=true]),",
                 "    Result = Table.TransformColumnTypes(Hdr, {{\"customer_id\", type text}, {\"customer_unique_id\", type text}, {\"customer_zip_code_prefix\", type text}, {\"customer_city\", type text}, {\"customer_state\", type text}}, \"en-US\")",
                 "in",
@@ -318,7 +318,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Src = Csv.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/bronze/olist_sellers_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Src = Csv.Document(File.Contents(ProjectFolder & \"/data/bronze/olist_sellers_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    Hdr = Table.PromoteHeaders(Src, [PromoteAllScalars=true]),",
                 "    Result = Table.TransformColumnTypes(Hdr, {{\"seller_id\", type text}, {\"seller_zip_code_prefix\", type text}, {\"seller_city\", type text}, {\"seller_state\", type text}}, \"en-US\")",
                 "in",
@@ -394,7 +394,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Src = Csv.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/bronze/olist_products_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Src = Csv.Document(File.Contents(ProjectFolder & \"/data/bronze/olist_products_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    Hdr = Table.PromoteHeaders(Src, [PromoteAllScalars=true]),",
                 "    Result = Table.TransformColumnTypes(Hdr, {{\"product_id\", type text}, {\"product_category_name\", type text}, {\"product_name_lenght\", type number}, {\"product_description_lenght\", type number}, {\"product_photos_qty\", type number}, {\"product_weight_g\", type number}, {\"product_length_cm\", type number}, {\"product_height_cm\", type number}, {\"product_width_cm\", type number}}, \"en-US\")",
                 "in",
@@ -446,7 +446,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Src = Csv.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/bronze/olist_order_payments_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Src = Csv.Document(File.Contents(ProjectFolder & \"/data/bronze/olist_order_payments_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    Hdr = Table.PromoteHeaders(Src, [PromoteAllScalars=true]),",
                 "    Result = Table.TransformColumnTypes(Hdr, {{\"order_id\", type text}, {\"payment_sequential\", Int64.Type}, {\"payment_type\", type text}, {\"payment_installments\", Int64.Type}, {\"payment_value\", type number}}, \"en-US\")",
                 "in",
@@ -510,7 +510,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Src = Csv.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/bronze/olist_order_reviews_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Src = Csv.Document(File.Contents(ProjectFolder & \"/data/bronze/olist_order_reviews_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    Hdr = Table.PromoteHeaders(Src, [PromoteAllScalars=true]),",
                 "    Result = Table.TransformColumnTypes(Hdr, {{\"review_id\", type text}, {\"order_id\", type text}, {\"review_score\", Int64.Type}, {\"review_comment_title\", type text}, {\"review_comment_message\", type text}, {\"review_creation_date\", type datetime}, {\"review_answer_timestamp\", type datetime}}, \"en-US\")",
                 "in",
@@ -562,7 +562,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Src = Csv.Document(File.Contents(\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3/data/bronze/olist_geolocation_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Src = Csv.Document(File.Contents(ProjectFolder & \"/data/bronze/olist_geolocation_dataset.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    Hdr = Table.PromoteHeaders(Src, [PromoteAllScalars=true]),",
                 "    Result = Table.TransformColumnTypes(Hdr, {{\"geolocation_zip_code_prefix\", type text}, {\"geolocation_lat\", type number}, {\"geolocation_lng\", type number}, {\"geolocation_city\", type text}, {\"geolocation_state\", type text}}, \"en-US\")",
                 "in",
@@ -628,6 +628,21 @@
       {
         "name": "__PBI_TimeIntelligenceEnabled",
         "value": "1"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "ProjectFolder",
+        "kind": "m",
+        "expression": [
+          "\"C:/Users/PC/OneDrive/Desktop/IDS Assignment-3\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
       }
     ]
   }
