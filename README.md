@@ -1,7 +1,7 @@
 # Olist End-to-End Analytics: Late deliveries are costing Olist its reviews
 
 **Irtaza Ahmed - Roll No. 03-168252-007**
-Introduction to Data Science, Assignment 3+4. Core track plus **Track 4: Data Science (math and stats)**.
+Introduction to Data Science,. Core track plus **Track 4: Data Science (math and stats)**.
 
 > **Answer first:** 6.7% of Olist orders arrive late. A late order causes about **-2.0 stars** and is **+53 pp more likely to get a 1-2 star review**. This comes from propensity-score matching with 6,336 pairs, and AIPW agrees.
 >
