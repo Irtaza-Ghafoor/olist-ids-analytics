@@ -62,6 +62,4 @@ There were two optimization iterations, driven by VertiPaq findings:
 | Personalized scope | Business question, storyline and recommendations are my own (seller SLA, distance-aware promises, Northeast pilot) |
 | Late data drop | `python run_pipeline.py --drop <folder>` appends new CSVs to Bronze, de-duplicates, checks schema drift, then rebuilds Silver, Gold, notebooks, Power BI and documents |
 | Process evidence | Git history, executed notebooks with outputs, `reports/` JSON results, the screenshots above, and `docs/Fabric_setup.md` |
-| Tool-generated optimization metrics | DAX Studio, Tabular Editor 2 BPA, Performance Analyzer screenshots and outputs (section 2) |
-| Live viva | `deliverables/4_Viva_Notes_Urdu.md` (likely questions and answers) |
-| AI log | `AI_use_log.md`: what was asked, what I checked, and where the AI was wrong |
+| Tool-generated optimization metrics | DAX Studio, Tabular Editor 2 BPA, Performance Analyzer screenshots and outputs
