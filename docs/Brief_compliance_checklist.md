@@ -53,7 +53,7 @@ There were two optimization iterations, driven by VertiPaq findings:
 | 2 | Power BI .pbix/PBIP with the semantic model | `PowerBI/Olist Analytics.pbip` (optimized), `PowerBI_before/Olist Before.pbip` (naive draft) |
 | 3 | Python notebooks, reproducible, with requirements.txt | `notebooks/01-04`, `requirements.txt`, `run_pipeline.py` (one command; `--drop` handles the late data drop) |
 | 4 | 1-page decision memo and 2-page technical appendix | `deliverables/1_Decision_Memo_*.pdf` (1 page), `2_Technical_Appendix_*.pdf` (2 pages) |
-| 5 | 12-14 slide executive deck, about 12 minutes | `deliverables/3_Executive_Deck_*.pptx/.pdf`. 14 slides that follow the suggested flow exactly. Speaker notes give a ~12-minute timed script |
+| 5 | 12-14 slide executive deck, about 12 minutes | `deliverables/3_Executive_Deck_*.pptx/.pdf`. 13 slides following the suggested flow (slides 1-13); AI-use and reproducibility notes are in `AI_use_log.md` and `README.md` |
 
 ## 5. "Design relies on..." items
 
@@ -63,5 +63,5 @@ There were two optimization iterations, driven by VertiPaq findings:
 | Late data drop | `python run_pipeline.py --drop <folder>` appends new CSVs to Bronze, de-duplicates, checks schema drift, then rebuilds Silver, Gold, notebooks, Power BI and documents |
 | Process evidence | Git history, executed notebooks with outputs, `reports/` JSON results, the screenshots above, and `docs/Fabric_setup.md` |
 | Tool-generated optimization metrics | DAX Studio, Tabular Editor 2 BPA, Performance Analyzer screenshots and outputs (section 2) |
-| Live viva | `deliverables/4_Viva_Notes_Urdu.md` (likely questions and answers), plus the deck speaker notes |
+| Live viva | `deliverables/4_Viva_Notes_Urdu.md` (likely questions and answers) |
 | AI log | `AI_use_log.md`: what was asked, what I checked, and where the AI was wrong |

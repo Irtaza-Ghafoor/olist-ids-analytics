@@ -34,7 +34,7 @@ Screenshots of all of these are in `4_Project/reports/figures/fabric_*.jpg`, in 
 | 2. Power BI PBIP with the semantic model | `4_Project/PowerBI/Olist Analytics.pbip` (optimized model + 3-page report, RLS)<br>`4_Project/PowerBI_before/Olist Before.pbip` (naive "before" model) |
 | 3. Python notebooks (reproducible, requirements.txt) | `4_Project/notebooks/01-04_*.ipynb` (executed, with outputs)<br>`4_Project/requirements.txt`<br>`4_Project/run_pipeline.py` |
 | 4. 1-page decision memo + 2-page technical appendix | `1_Decision_Memo_Irtaza_Ahmed.pdf`, `2_Technical_Appendix_Irtaza_Ahmed.pdf` |
-| 5. 12-14 slide executive deck | `3_Executive_Deck_Irtaza_Ahmed.pptx` (with ~12-minute speaker notes) and `.pdf` |
+| 5. 12-14 slide executive deck | `3_Executive_Deck_Irtaza_Ahmed.pptx` and `.pdf` (13 slides) |
 | Optimization evidence (DAX Studio, Tabular Editor BPA, VertiPaq, Performance Analyzer) | `4_Project/reports/figures/daxstudio_*.png`, `pbi_performance_analyzer_after.png`<br>`4_Project/reports/bpa_official_before.txt` / `_after.txt`<br>`10_optimization_before_after.png` |
 | Process evidence and AI log | `5_AI_use_log.md`<br>`4_Project/docs/Brief_compliance_checklist.md` (every requirement mapped to its evidence) |
 

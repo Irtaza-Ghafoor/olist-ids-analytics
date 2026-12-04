@@ -22,7 +22,7 @@ Introduction to Data Science, Assignment 3+4. Core track plus **Track 4: Data Sc
 | `fabric/nb_bronze_to_delta.py` | The Fabric notebook run by the Data pipeline `pl_ingest_bronze`. It loads the 9 Bronze CSVs into Delta tables `bronze_*`. |
 | `pipeline/` | Scripts that generate and execute the notebooks, the Power BI project, the measurement scripts and the documents |
 | `reports/` | Figures, JSON results, DQ results, BPA results, before/after performance |
-| `deliverables/` | 1-page decision memo, 2-page technical appendix, 14-slide executive deck (docx/pptx and PDF) |
+| `deliverables/` | 1-page decision memo, 2-page technical appendix, 13-slide executive deck (docx/pptx and PDF) |
 | `AI_use_log.md` | How AI was used, and how its output was checked |
 | `docs/Fabric_setup.md` | Fabric evidence and steps. Workspace `Olist-IDS-IrtazaAhmed` (Fabric capacity). Lakehouse `olist_lakehouse` with 9 Bronze CSVs in `Files/bronze`. Delta table `olist_orders_dataset`. |
 

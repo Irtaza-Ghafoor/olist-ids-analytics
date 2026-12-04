@@ -1,4 +1,4 @@
-"""Generate the decision memo, technical appendix (docx) and 14-slide executive deck (pptx) from saved results."""
+"""Generate the decision memo, technical appendix (docx) and 13-slide executive deck (pptx) from saved results."""
 import json, os
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor, Inches
@@ -130,7 +130,7 @@ para(d, "Fixes: integer surrogate keys, dropped free-text and 1M-row geolocation
         "VertiPaq showed customer_unique_id (GUID text) was ~15% of the model; replacing it with an integer key took the model from 28.8 to 24.6 MB.", size=9)
 d.save(f"{OUT}/2_Technical_Appendix_Irtaza_Ahmed.docx")
 
-# ------------------------------------------------------------------ 14-slide deck
+# ------------------------------------------------------------------ 13-slide deck
 prs = Presentation(); prs.slide_width, prs.slide_height = PI(13.333), PI(7.5)
 blank = prs.slide_layouts[6]
 
@@ -151,7 +151,7 @@ def slide(n, title, takeaways, img=None, note=""):
     s = prs.slides.add_slide(blank)
     box(s, 0, 0, 13.333, 1.05, NAVY)
     text(s, 0.4, 0.18, 11.6, 0.8, title, 26, (255, 255, 255), True)
-    text(s, 12.2, 0.35, 1, 0.5, f"{n}/14", 12, (0xCC, 0xD5, 0xE0))
+    text(s, 12.2, 0.35, 1, 0.5, f"{n}/13", 12, (0xCC, 0xD5, 0xE0))
     box(s, 0, 7.2, 13.333, 0.3, (0xF1, 0xF4, 0xF8))
     text(s, 0.4, 7.2, 12, 0.3, f"{NAME} | {ROLL} | Olist end-to-end analytics", 10, (0x6B, 0x7A, 0x90))
     if img:
@@ -160,7 +160,6 @@ def slide(n, title, takeaways, img=None, note=""):
         text(s, 9.25, 1.3, 3.8, 5.6, takeaways, 15)
     else:
         text(s, 0.6, 1.5, 12, 5.5, takeaways, 20)
-    if note: s.notes_slide.notes_text_frame.text = note
     return s
 
 # 1 title + question
@@ -230,46 +229,5 @@ slide(13, "Risks, limitations and next steps", [
     "Repeat purchase is rare (~3%), so revenue impact is small - the value is reputation and ranking.",
     "Data ends in 2018; promise-date logic may have changed since.",
     "Next: 8-week Northeast pilot with a matched control region (difference-in-differences), then roll out."])
-slide(14, "Appendix: AI use and reproducibility", [
-    "AI (Claude) helped with code scaffolding, debugging and wording; every number comes from my own notebooks and model and was checked by me - see AI_use_log.md.",
-    "Reproduce: pip install -r requirements.txt  ->  python run_pipeline.py  (Bronze -> Silver -> Gold -> notebooks -> figures).",
-    "Optimization metrics were measured on my own Power BI model: DAX Studio VertiPaq Analyzer, Tabular Editor 2 BPA, Performance Analyzer, cold-cache DMV timings.",
-    "GitHub (private): Irtaza-Ghafoor/olist-ids-analytics - notebooks/, pipeline/, PowerBI/ (PBIP), reports/, deliverables/, docs/Fabric_setup.md."])
-
-# ------------------------------------------------------------------ speaker notes (~12-minute script, ~50 s per slide)
-NOTES = [
- "(30 s) Good morning. My question is simple: does a late delivery actually CAUSE worse reviews at Olist, and what is fixing it worth? "
- "I built the full pipeline - Fabric Lakehouse, medallion layers, a star schema, Power BI - and Track 4 statistics to answer it.",
- f"(60 s) The answer first. Yes. A late order loses about {abs(K['att_review']):.1f} stars and is {K['att_bad']*100:.0f} points more likely to get a 1-2 star review. "
- f"That is a causal estimate from propensity matching, confirmed by AIPW and robust to hidden confounding (E-value {K['evalue_bad']:.0f}). "
- f"Cutting late orders by 40% avoids about {imp['avoided_bad_reviews']:,.0f} bad reviews a year. My ask: approve a seller SLA pilot in the Northeast.",
- f"(45 s) Context: Olist connects small sellers to buyers across Brazil - {C['orders']:,} orders, R${C['gmv']/1e6:.1f}M GMV. "
- "On-time is above 90%, but the late-rate spikes after every peak, Black Friday 2017 and Feb-Mar 2018, while GMV keeps growing.",
- "(50 s) The data is 9 CSVs, about 1.5 million rows. It was not clean: 814 duplicate review IDs, column typos, a million geolocation rows with points outside Brazil, "
- "orders delivered before they shipped. I fixed these in Silver and locked them with 22 Great Expectations checks - all pass, and they re-run on every data drop.",
- "(50 s) Architecture. Bronze is the raw CSVs in the Fabric Lakehouse, with orders also as a Delta table. Silver is cleaned and validated. "
- "Gold is the star schema. One command, run_pipeline.py, rebuilds everything when the late data drop arrives - including a schema-drift check and de-duplication.",
- "(45 s) The semantic model: two facts at two grains, four dimensions, integer surrogate keys, single-direction one-to-many relationships. "
- "40+ measures in display folders, a Region > State > City hierarchy, and row-level security: five static region roles plus one dynamic role driven by the user's e-mail.",
- f"(50 s) First insight. On-time orders average {C['review_ontime']:.2f} stars, late ones {C['review_late']:.2f}. Bad reviews jump from {pct(C['bad_ontime'],0)} to {pct(C['bad_late'],0)}. "
- "Look at the shape: arriving early barely helps, but one day late hurts a lot. Customers punish a broken promise, not slowness.",
- f"(50 s) Is it real? With 96 thousand orders everything is significant, so I report effect sizes and correct for multiple tests with Holm. "
- f"Lateness to reviews is the only large effect: rank-biserial {T['holm'][0]['Effect']:.2f}, Cohen's d {C['cohen_d']:.2f}. Distance and seller effects are real but small.",
- "(60 s) Live demo. Page 1 is the executive view: KPIs, trend and regions. Page 2 drills Region to State to City and ranks sellers. "
- "Page 3 is diagnostics with the what-if slider - drag it and the avoided bad reviews update from the causal estimate. I'll also show View As Northeast to prove RLS.",
- f"(50 s) Optimization, measured with professional tools. DAX Studio VertiPaq: {O['size_mb']['before']:.0f} MB down to {O['size_mb']['after']:.1f} MB. "
- f"Tabular Editor's official Best Practice Analyzer: {O['bpa_total']['before']} violations down to zero. The seller query went from 538 ms to under 40. "
- "And importantly, the naive model showed the WRONG late rate - 8.1% instead of 6.8% - so optimization was also about correctness.",
- f"(70 s) Track 4 deep dive. Bayesian A/B: cross-state orders are worse with probability {B['p_B_worse']:.2f}. Survival: the North waits much longer, and same-state shipping is faster. "
- f"Causal: {K['matched']:,} matched pairs, all covariates balanced, ATT {K['att_review']:.2f} stars, AIPW agrees. "
- f"The E-value of {K['evalue_bad']:.0f} means a hidden confounder would need a risk ratio of {K['evalue_bad']:.0f} with both lateness and bad reviews - our strongest measured confounder is {K['rr_region_bench']:.1f}.",
- f"(50 s) Three levers: an SLA for the {C['worst_sellers']} worst sellers, who create {pct(C['worst_sellers_share'],0)} of late items; distance-aware promise dates; "
- f"and same-state seller matching. A 40% cut avoids about {imp['avoided_bad_reviews']:,.0f} bad reviews a year, with a 95% interval of {imp['avoided_bad_reviews_lo']:,.0f} to {imp['avoided_bad_reviews_hi']:,.0f}.",
- "(45 s) Honest limits. Revenue impact is small because only 3% of customers buy twice - the value is rating and ranking. The interval covers effect uncertainty, not execution risk. "
- "Data ends in 2018. So the next step is an 8-week pilot with a matched control region, read with difference-in-differences.",
- "(30 s) Finally, AI use. Claude helped with code and wording; every number comes from my own notebooks and model, and the AI log lists where it was wrong and how I caught it. "
- "Everything is reproducible from the GitHub repo with one command. Thank you - happy to take questions.",
-]
-for sl, n in zip(prs.slides, NOTES): sl.notes_slide.notes_text_frame.text = n
 prs.save(f"{OUT}/3_Executive_Deck_Irtaza_Ahmed.pptx")
 print("done", os.listdir(OUT))
